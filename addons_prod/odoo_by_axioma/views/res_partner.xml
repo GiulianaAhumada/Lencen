@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+            <record model="ir.ui.view" id="res_partner_retenciones_inherit"> 
+        <field name="name">res.partner.form.inherit</field> 
+        <field name="model">res.partner</field> 
+        <field name="inherit_id" ref="base.view_partner_form"/> 
+        <field name="arch" type="xml">
+
+        <xpath expr="//page[@name='contact_addresses']" position="after">  
+            <page string='Retenciones y Percepciones'> 
+                <group name="Impuestos">
+                    <field name="sale_tax_perception"/>
+                    <field name="sale_tax_retention"/>
+                    <field name="sale_tax_profit"/>
+                </group>
+            </page>    
+            
+        </xpath> 
+        </field> 
+    </record>
+        <record id="view_partner_form_inherit" model="ir.ui.view">
+            <field name="name">res.partner.form.inherit</field>
+            <field name="model">res.partner</field>
+            <field name="inherit_id" ref="base.view_partner_form"/>
+            <field name="arch" type="xml">
+                
+                <xpath expr="//field[@name='name']" position="replace">                            
+                    <button style="float: right;" 
+                            name="actualizar_cliente_nuevo_button"
+                            string="Actualizar Alícuotas"
+                            class="oe_highlight"
+                            type="object"/>
+                </xpath>
+                
+            
+            </field>
+        </record>
+    </data>
+</odoo>

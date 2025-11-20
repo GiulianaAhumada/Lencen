@@ -1,0 +1,243 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="tax_ret_1" model="tax.rates.retention">
+        <field name="regime">19</field>
+        <field name="concept_index">Anexo II, inc. a) pto. 1)</field>
+        <field name="concept_description">Intereses por operaciones realizadas en entidades financieras. Ley N° 21.526 y sus modificaciones o agentes de bolsa o mercado abierto.</field>
+        <field name="enrolled_rate">3</field>
+        <field name="unenrolled_rate">10</field>
+        <field name="min_not_taxable">0</field>
+        <field name="enrolled_depends_scale">False</field>
+        <field name="active">True</field>
+    </record>
+    <record id="tax_ret_2" model="tax.rates.retention">
+        <field name="regime">21</field>
+        <field name="concept_index">Anexo II, inc. a) pto. 2)</field>
+        <field name="concept_description">Intereses originados en operaciones no comprendidas en el punto 1.</field>
+        <field name="enrolled_rate">6</field>
+        <field name="unenrolled_rate">25</field>
+        <field name="min_not_taxable">7870</field>
+        <field name="enrolled_depends_scale">False</field>
+        <field name="active">True</field>
+    </record>
+     <record id="tax_ret_3" model="tax.rates.retention">
+        <field name="regime">30</field>
+        <field name="concept_index">Anexo II, inc. b) pto. 1)</field>
+        <field name="concept_description">Alquileres o arrendamientos de bienes muebles.</field>
+        <field name="enrolled_rate">6</field>
+        <field name="unenrolled_rate">25</field>
+        <field name="min_not_taxable">11200</field>
+        <field name="enrolled_depends_scale">False</field>
+        <field name="active">True</field>
+    </record>
+     <record id="tax_ret_4" model="tax.rates.retention">
+        <field name="regime">31</field>
+        <field name="concept_index">Anexo II, inc. b) pto. 2)</field>
+        <field name="concept_description">Bienes Inmuebles Urbanos, incluidos los efectuados bajo la modalidad de leasing –incluye suburbanos-</field>
+        <field name="enrolled_rate">6</field>
+        <field name="unenrolled_rate">25</field>
+        <field name="min_not_taxable">11200</field>
+        <field name="enrolled_depends_scale">False</field>
+        <field name="active">True</field>
+    </record>
+     <record id="tax_ret_5" model="tax.rates.retention">
+        <field name="regime">32</field>
+        <field name="concept_index">Anexo II, inc. b) pto. 3)</field>
+        <field name="concept_description">Bienes Inmuebles Rurales, incluidos los efectuados bajo la modalidad de leasing –incluye subrurales-.</field>
+        <field name="enrolled_rate">6</field>
+        <field name="unenrolled_rate">25</field>
+        <field name="min_not_taxable">11200</field>
+        <field name="enrolled_depends_scale">False</field>
+        <field name="active">True</field>
+    </record>
+     <record id="tax_ret_6" model="tax.rates.retention">
+        <field name="regime">35</field>
+        <field name="concept_index">Anexo II, inc. c)</field>
+        <field name="concept_description">Regalías.</field>
+        <field name="enrolled_rate">6</field>
+        <field name="unenrolled_rate">25</field>
+        <field name="min_not_taxable">7870</field>
+        <field name="enrolled_depends_scale">False</field>
+        <field name="active">True</field>
+    </record>
+     <record id="tax_ret_7" model="tax.rates.retention">
+        <field name="regime">43</field>
+        <field name="concept_index">Anexo II, inc. d)</field>
+        <field name="concept_description">Interés accionario, excedentes y retornos distribuidos entre asociados, cooperativas -excepto consumo-.</field>
+        <field name="enrolled_rate">6</field>
+        <field name="unenrolled_rate">25</field>
+        <field name="min_not_taxable">7870</field>
+        <field name="enrolled_depends_scale">False</field>
+        <field name="active">True</field>
+    </record>
+     <record id="tax_ret_8" model="tax.rates.retention">
+        <field name="regime">51</field>
+        <field name="concept_index">Anexo II, inc. e)</field>
+        <field name="concept_description">Obligaciones de no hacer, o por abandono o no ejercicio de una actividad.</field>
+        <field name="enrolled_rate">6</field>
+        <field name="unenrolled_rate">25</field>
+        <field name="min_not_taxable">7870</field>
+        <field name="enrolled_depends_scale">False</field>
+        <field name="active">True</field>
+    </record>
+     <record id="tax_ret_9" model="tax.rates.retention">
+        <field name="regime">78</field>
+        <field name="concept_index">Anexo II, inc. f)</field>
+        <field name="concept_description">Enajenación de bienes muebles y bienes de cambio</field>
+        <field name="enrolled_rate">2</field>
+        <field name="unenrolled_rate">10</field>
+        <field name="min_not_taxable">224000</field>
+        <field name="enrolled_depends_scale">False</field>
+        <field name="active">True</field>
+    </record>
+     <record id="tax_ret_10" model="tax.rates.retention">
+        <field name="regime">86</field>
+        <field name="concept_index">Anexo II, inc. g)</field>
+        <field name="concept_description">Transferencia temporaria o definitiva de derechos de llave, marcas, patentes de invención, regalías, concesiones y similares.</field>
+        <field name="enrolled_rate">2</field>
+        <field name="unenrolled_rate">10</field>
+        <field name="min_not_taxable">224000</field>
+        <field name="enrolled_depends_scale">False</field>
+        <field name="active">True</field>
+    </record>
+     <record id="tax_ret_11" model="tax.rates.retention">
+        <field name="regime">110</field>
+        <field name="concept_index">Anexo II, inc. h)</field>
+        <field name="concept_description">Explotación de derechos de autor (Ley N° 11.723).</field>
+        <field name="enrolled_rate">-1</field>
+        <field name="unenrolled_rate">28</field>
+        <field name="min_not_taxable">10000</field>
+        <field name="enrolled_depends_scale">True</field>
+        <field name="active">True</field>
+    </record>
+     <record id="tax_ret_12" model="tax.rates.retention">
+        <field name="regime">94</field>
+        <field name="concept_index">Anexo II, inc. i)</field>
+        <field name="concept_description">Locaciones de obra y/o servicios no ejecutados en relación de dependencia no mencionados expresamente en otros incisos.</field>
+        <field name="enrolled_rate">2</field>
+        <field name="unenrolled_rate">25</field>
+        <field name="min_not_taxable">67170</field>
+        <field name="enrolled_depends_scale">False</field>
+        <field name="active">True</field>
+    </record>
+     <record id="tax_ret_13" model="tax.rates.retention">
+        <field name="regime">25</field>
+        <field name="concept_index">Anexo II, inc. j)</field>
+        <field name="concept_description">Comisiones u otras retribuciones derivadas de la actividad de comisionista, rematador, consignatario y demás auxiliares de comercio a que se refiere el inciso c) del artículo 49 de la Ley de Impuesto a las Ganancias, texto ordenado en 1997 y sus modificaciones</field>
+        <field name="enrolled_rate">-1</field>
+        <field name="unenrolled_rate">28</field>
+        <field name="min_not_taxable">16830</field>
+        <field name="enrolled_depends_scale">True</field>
+        <field name="active">True</field>
+    </record>
+     <record id="tax_ret_14" model="tax.rates.retention">
+        <field name="regime">116</field>
+        <field name="concept_index">Anexo II, inc. k)</field>
+        <field name="concept_description">Honorarios de director de sociedades anónimas, síndico, fiduciario, consejero de sociedades cooperativas, integrante de consejos de vigilancia y socios administradores de las sociedades de responsabilidad limitada, en comandita simple y en comandita por acciones.</field>
+        <field name="enrolled_rate">-1</field>
+        <field name="unenrolled_rate">28</field>
+        <field name="min_not_taxable">67170</field>
+        <field name="enrolled_depends_scale">True</field>
+        <field name="active">True</field>
+    </record>
+     <record id="tax_ret_15" model="tax.rates.retention">
+        <field name="regime">124</field>
+        <field name="concept_index">Anexo II, inc. k)</field>
+        <field name="concept_description">Corredor, viajante de comercio y despachante de aduana / Profesionales liberales, oficios, albacea, mandatario, gestor de negocio. / En todos los casos, con las salvedades mencionadas en dicho inciso.</field>
+        <field name="enrolled_rate">-1</field>
+        <field name="unenrolled_rate">28</field>
+        <field name="min_not_taxable">16830</field>
+        <field name="enrolled_depends_scale">True</field>
+        <field name="active">True</field>
+    </record>
+     <record id="tax_ret_16" model="tax.rates.retention">
+        <field name="regime">95</field>
+        <field name="concept_index">Anexo II, inc. l)</field>
+        <field name="concept_description">Operaciones de transporte de carga nacional e internacional.</field>
+        <field name="enrolled_rate">0.25</field>
+        <field name="unenrolled_rate">25</field>
+        <field name="min_not_taxable">67170</field>
+        <field name="enrolled_depends_scale">False</field>
+        <field name="active">True</field>
+    </record>
+     <record id="tax_ret_17" model="tax.rates.retention">
+        <field name="regime">53</field>
+        <field name="concept_index">Anexo II, inc. m)</field>
+        <field name="concept_description">Operaciones realizadas por intermedio de mercados de cereales a término que se resuelvan en el curso del término (arbitrajes) y de mercados de futuros y opciones</field>
+        <field name="enrolled_rate">0.5</field>
+        <field name="unenrolled_rate">2</field>
+        <field name="min_not_taxable">0</field>
+        <field name="enrolled_depends_scale">False</field>
+        <field name="active">True</field>
+    </record>
+     <record id="tax_ret_18" model="tax.rates.retention">
+        <field name="regime">55</field>
+        <field name="concept_index">Anexo II, inc. n)</field>
+        <field name="concept_description">Distribución de películas. Transmisión de programación. Televisión vía satelital.</field>
+        <field name="enrolled_rate">0.5</field>
+        <field name="unenrolled_rate">2</field>
+        <field name="min_not_taxable">0</field>
+        <field name="enrolled_depends_scale">False</field>
+        <field name="active">True</field>
+    </record>
+     <record id="tax_ret_19" model="tax.rates.retention">
+        <field name="regime">111</field>
+        <field name="concept_index">Anexo II, inc. ñ)</field>
+        <field name="concept_description">Cualquier otra cesión o locación de derechos, excepto las que correspondan a operaciones realizadas por intermedio de mercados de cereales a término que se resuelvan en el curso del término (arbitrajes) y de mercados de futuros y opciones.</field>
+        <field name="enrolled_rate">0.5</field>
+        <field name="unenrolled_rate">2</field>
+        <field name="min_not_taxable">0</field>
+        <field name="enrolled_depends_scale">False</field>
+        <field name="active">True</field>
+    </record>
+     <record id="tax_ret_20" model="tax.rates.retention">
+        <field name="regime">112</field>
+        <field name="concept_index">Anexo II, inc. o)</field>
+        <field name="concept_description">Beneficios provenientes del cumplimiento de los requisitos de los planes de seguro de retiro privados administrados por entidades sujetas al control de la Superintendencia de Seguros de la Nación, establecidos por el inciso d) del artículo 45 y el inciso d) del artículo 79, de la Ley de Impuesto a las Ganancias, texto ordenado en 1997 y sus modificaciones -excepto cuando se encuentren alcanzados por el régimen de retención establecido por la Resolución General N° 2,437, sus modificatorias y complementarias-.</field>
+        <field name="enrolled_rate">6</field>
+        <field name="unenrolled_rate">6</field>
+        <field name="min_not_taxable">16830</field>
+        <field name="enrolled_depends_scale">False</field>
+        <field name="active">True</field>
+    </record>
+    <record id="tax_ret_21" model="tax.rates.retention">
+        <field name="regime">113</field>
+        <field name="concept_index">Anexo II, inc. p)</field>
+        <field name="concept_description">Rescates -totales o parciales- por desistimiento de los planes de seguro de retiro a que se refiere el inciso o), excepto que sea de aplicación lo normado en el artículo 101 de la Ley de Impuesto a las Ganancias, texto ordenado en 1997 y sus modificaciones.</field>
+        <field name="enrolled_rate">6</field>
+        <field name="unenrolled_rate">6</field>
+        <field name="min_not_taxable">16830</field>
+        <field name="enrolled_depends_scale">False</field>
+        <field name="active">True</field>
+    </record>
+    <record id="tax_ret_22" model="tax.rates.retention">
+        <field name="regime">113d</field>
+        <field name="concept_index"></field>
+        <field name="concept_description">Pagos realizados por cada administración descentralizada fondo fijo o caja chica. Art. 27, primer párrafo.</field>
+        <field name="enrolled_rate">0.5</field>
+        <field name="unenrolled_rate">1.5</field>
+        <field name="min_not_taxable">24700</field>
+        <field name="enrolled_depends_scale">False</field>
+        <field name="active">True</field>
+    </record>
+    <record id="tax_ret_23" model="tax.rates.retention">
+        <field name="regime">779</field>
+        <field name="concept_index">Anexo II, inc. q)</field>
+        <field name="concept_description">Subsidios abonados por los Estados Nacional, provinciales, municipales o el Gobierno de la Ciudad Autónoma de Buenos Ares, en concepto de enajenación de bienes muebles y bienes de cambio, en la medida que una ley general o especial no establezca la exención de los mismos en el impuesto a las ganancias. </field>
+        <field name="enrolled_rate">2</field>
+        <field name="unenrolled_rate">10</field>
+        <field name="min_not_taxable">76140</field>
+        <field name="enrolled_depends_scale">False</field>
+        <field name="active">True</field>
+    </record>
+    <record id="tax_ret_24" model="tax.rates.retention">
+        <field name="regime">780</field>
+        <field name="concept_index">Anexo II, inc. r)</field>
+        <field name="concept_description">Subsidios abonados por los Estados Nacional, provinciales, municipales o el Gobierno de la Ciudad Autónoma de Buenos Aires, en concepto de locaciones de obra y/o servicios, no ejecutados en relación de dependencia, en la medida que una ley general o especial no establezca la exención de los mismos en el impuesto a las ganancias.</field>
+        <field name="enrolled_rate">2</field>
+        <field name="unenrolled_rate">25</field>
+        <field name="min_not_taxable">31460</field>
+        <field name="enrolled_depends_scale">False</field>
+        <field name="active">True</field>
+    </record>
+</odoo>

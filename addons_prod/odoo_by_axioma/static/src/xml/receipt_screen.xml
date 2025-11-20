@@ -1,0 +1,10 @@
+<templates id="template" xml:space="preserve">
+    <t t-inherit="point_of_sale.PaymentScreenButtons" t-inherit-mode="extension">
+        <xpath expr="//button[contains(@class, 'js_invoice')]" position="after">
+            <button class="button-print-receipt btn btn-lg btn-secondary w-100 py-3" t-on-click="printReceiptCustom">
+                <i class="fa fa-upload me-1" />
+                Print Receipt
+            </button>
+        </xpath>
+    </t>
+</templates>

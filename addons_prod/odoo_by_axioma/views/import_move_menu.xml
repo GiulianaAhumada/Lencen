@@ -1,0 +1,196 @@
+<odoo>
+   <!-- Vista del wizard de asientos -->
+    <record id="view_import_move_wizard_form" model="ir.ui.view">
+        <field name="name">import.move.wizard.form</field>
+        <field name="model">import.move.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Importar Asientos">
+                <group>
+                    <field name="file" filename="file_name"/>
+                    <field name="readonly_file_name" />
+                    <field name="file_name" invisible="1"/>
+                </group>
+                <footer>
+                    <button name="action_import"
+                            type="object"
+                            string="Importar"
+                            class="btn-primary"/>
+                    <button string="Cancelar" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- Acción del wizard de asientos -->
+    <record id="action_import_move_wizard" model="ir.actions.act_window">
+        <field name="name">Importar Asientos</field>
+        <field name="res_model">import.move.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <!-- Menú raíz estilo aplicación -->
+    <menuitem id="menu_import_move_root"
+              name="Importar Asientos"
+              sequence="50"/>
+
+    <!-- ⚡️ Vista del wizard de elección -->
+    <record id="view_import_choice_wizard_form" model="ir.ui.view">
+        <field name="name">import.choice.wizard.form</field>
+        <field name="model">import.choice.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Seleccione tipo de importación">
+                <div  style="display:flex; justify-content:center; gap:10px;" nolabel="1" colspan="2" >
+                    Por favor, elija qué tipo de asiento quiere importar:
+                </div>
+                <div style="display:flex; justify-content:center; gap:10px; margin-top:15px;">
+                    <button name="action_import_moves"
+                            type="object"
+                            string="Importar Transferencia"
+                            class="btn-primary"/>
+                    <button name="action_import_checks"
+                            type="object"
+                            string="Importar Cheques"
+                            class="btn-primary"/>
+                    
+                </div>
+                <footer>
+                    <button string="Cancelar" special="cancel" class="btn-link"/>
+                </footer>
+                
+            </form>
+        </field>
+    </record>
+
+    <!-- Acción del wizard de elección -->
+    <record id="action_import_choice_wizard" model="ir.actions.act_window">
+        <field name="name">Importar Asientos</field>
+        <field name="res_model">import.choice.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <!-- Menú que abre directamente el wizard de elección -->
+    <menuitem id="menu_import_choice_wizard"
+              name="Importar"
+              parent="menu_import_move_root"
+              action="action_import_choice_wizard"/>
+  <!-- Vista del wizard -->
+    <record id="view_import_move_confirmation_wizard_form" model="ir.ui.view">
+        <field name="name">import.move.confirmation.wizard.form</field>
+        <field name="model">import.move.confirmation.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Resultado de la Importación">
+                <group>
+                    <field name="readonly_duplicate_count"/>
+                    <field name="readonly_duplicate_summary" invisible="not readonly_duplicate_summary"/>
+                    <field name="duplicate_count" invisible="1"/>
+                    <field name="duplicate_summary" invisible="1"/>
+                </group>
+                <group invisible="not cuit_no_encontrados">
+                   <div class="alert alert-danger" role="alert" nolabel="1" colspan="2" >
+                        Algunos CUITS no están registrados en el sistema. Se usará el contacto genérico: "Contacto Genérico".
+                    </div>
+                   <field name="cuit_no_encontrados" string="El/los CUIT/S son: " readonly="1"/>
+                    
+                </group>
+                <div style="border-top:1px solid #d3d3d3; height:1px; margin:10px 0;"/>
+                <group invisible="not cuits_sin_importe">
+                    <div class="alert alert-danger" role="alert" nolabel="1" colspan="2" >
+                        Existen líneas sin importe en la columna.
+                    </div>
+                    <field name="cuits_sin_importe" string="El/los CUIT/S correspondientes a esos registros son:" readonly="1"/>
+                </group>
+                <footer>
+                    <button string="Crear todos" type="object" name="action_create_all" class="btn-primary"/>
+                    <button string="Crear solo válidos" type="object" name="action_create_valid_only" class="btn-secondary"/>
+                    <button string="Cancelar" class="btn-link" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="view_import_checks_wizard_form" model="ir.ui.view">
+        <field name="name">import.checks.wizard.form</field>
+        <field name="model">import.checks.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Importar Cheques">
+                <group>
+                    <field name="file" filename="file_name"/>
+                    <field name="readonly_file_name"/>
+                    <field name="file_name" invisible="1"/>
+                </group>
+                <footer>
+                    <button name="action_import"
+                            type="object"
+                            string="Importar"
+                            class="btn-primary"/>
+                    <button string="Cancelar" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- Acción del wizard de cheques -->
+    <record id="action_import_checks_wizard" model="ir.actions.act_window">
+        <field name="name">Importar Cheques</field>
+        <field name="res_model">import.checks.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+    <!-- ⚡️ Vista del wizard de confirmación de cheques -->
+<!-- Vista del wizard de confirmación de cheques -->
+<record id="view_import_checks_confirmation_wizard_form" model="ir.ui.view">
+    <field name="name">import.checks.confirmation.wizard.form</field>
+    <field name="model">import.checks.confirmation.wizard</field>
+    <field name="arch" type="xml">
+        <form string="Resultado de la Importación de Cheques">
+            <group>
+                <field name="readonly_duplicate_count"/>
+                <field name="readonly_duplicate_summary" invisible="not readonly_duplicate_summary"/>
+                <field name="duplicate_count" invisible="1"/>
+                <field name="duplicate_summary" invisible="1"/>
+            </group>
+
+            <group invisible="not cuit_no_encontrados">
+                <div class="alert alert-danger" role="alert" nolabel="1" colspan="2" >
+                    Algunos CUITS no están registrados en el sistema. Se usará el contacto genérico: "Contacto Genérico".
+                </div>
+                <field name="cuit_no_encontrados" string="El/los CUIT/S son:" readonly="1"/>
+            </group>
+
+            <div style="border-top:1px solid #d3d3d3; height:1px; margin:10px 0;"/>
+
+            <group invisible="not cuits_sin_importe">
+                <div class="alert alert-danger" role="alert" nolabel="1" colspan="2" >
+                    Existen cheques sin monto.
+                </div>
+                <field name="cuits_sin_importe" string="El/los CUIT/S correspondientes a esos cheques son:" readonly="1"/>
+            </group>
+
+            <footer>
+                <button string="Crear todos"
+                        type="object"
+                        name="action_create_all"
+                        class="btn-primary"/>
+                <button string="Crear solo válidos"
+                        type="object"
+                        name="action_create_valid_only"
+                        class="btn-secondary"/>
+                <button string="Cancelar"
+                        class="btn-link"
+                        special="cancel"/>
+            </footer>
+        </form>
+    </field>
+</record>
+
+
+<!-- Acción del wizard de confirmación de cheques -->
+<record id="action_import_checks_confirmation_wizard" model="ir.actions.act_window">
+    <field name="name">Confirmar Importación de Cheques</field>
+    <field name="res_model">import.checks.confirmation.wizard</field>
+    <field name="view_mode">form</field>
+    <field name="target">new</field>
+</record>
+
+</odoo>

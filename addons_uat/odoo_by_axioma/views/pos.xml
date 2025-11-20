@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!-- Heredamos el template original -->
+    <template id="edit_list_popup_inherit" inherit_id="point_of_sale.EditListPopup">
+        
+        <!-- Ejemplo: cambiar el título del botón -->
+        <xpath expr="//button[@t-on-click='confirm']" position="replace">
+            <button class="btn btn-success btn-lg lh-lg o-default-button" t-on-click="confirm">
+              prueba
+            </button>
+        </xpath>
+
+        <!-- Ejemplo: agregar un texto extra al header -->
+        <xpath expr="//t[@t-set-slot='header']" position="inside">
+            <p style="color:red;">pruebaa</p>
+        </xpath>
+
+    </template>
+</odoo>

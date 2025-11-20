@@ -1,0 +1,312 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <!-- Acciones de reportes -->
+    <record id="report_lot_label_small_action" model="ir.actions.report">
+        <field name="name">Etiqueta 10x5</field>
+        <field name="model">stock.lot</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">odoo_by_axioma.report_lot_label_small</field>
+        <field name="report_file">odoo_by_axioma.report_lot_label_small</field>
+        <field name="print_report_name">'Etiqueta - %s' % (object.name or object.name)</field>
+    </record>
+
+    <record id="report_lot_label_large_action" model="ir.actions.report">
+        <field name="name">Etiqueta 10x8</field>
+        <field name="model">stock.lot</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">odoo_by_axioma.report_lot_label_large</field>
+        <field name="report_file">odoo_by_axioma.report_lot_label_large</field>
+        <field name="print_report_name">'Etiqueta - %s' % (object.name or object.name)</field>
+    </record>
+<odoo>
+    <!-- Vista lista personalizada de stock.lot -->
+<record id="view_stock_lot_list_custom" model="ir.ui.view">
+    <field name="name">stock.lot.list.custom</field>
+    <field name="model">stock.lot</field>
+    <field name="arch" type="xml">
+        <list string="Lotes/Series">
+            <header>
+                <button name="%(report_lot_label_small_action)d"
+                    string="Imprimir Etiqueta 10x5"
+                    type="action"
+                    class="btn-primary"
+                    icon="fa-print" />
+
+                <button name="%(report_lot_label_large_action)d"
+                    string="Imprimir Etiqueta 10x8"
+                    type="action"
+                    class="btn-primary"
+                    icon="fa-print" />
+            </header>
+
+            <!-- 1. Número de lote -->
+            <field name="numero_lote"/>
+
+            <!-- 2. Número de serie por unidad -->
+            <field name="name" string="Número de serie por unidad"/>
+
+            <!-- 3. Referencia interna (default_code del producto) -->
+            <field name="ref"/>
+
+            <!-- 4. Fecha de caducidad -->
+            <field name="expiration_date" string="Fecha de caducidad"/>
+
+            <!-- 5. Número de serie lecen -->
+            <field name="numero_serie_lecen" string="Número de serie Lecen"/>
+
+            <!-- 6. Producto -->
+            <field name="product_id" string="Producto"/>
+
+            <!-- 7. Cantidad disponible -->
+            <field name="qty_available" string="Cantidad disponible"/>
+        </list>
+    </field>
+</record>
+
+    <!-- Acción ventana lista de lotes -->
+    <record id="action_stock_lot_list_custom" model="ir.actions.act_window">
+        <field name="name">Lotes Personalizados</field>
+        <field name="res_model">stock.lot</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="view_stock_lot_list_custom" />
+    </record>
+
+    <!-- Menú -->
+    <menuitem id="menu_stock_lot_custom_root"
+        name="Lotes Personalizados"
+        parent="stock.menu_stock_root"
+        action="action_stock_lot_list_custom" />
+
+    <!-- Secuencia de números de lote -->
+    <record id="seq_stock_lot_numero" model="ir.sequence">
+        <field name="name">Secuencia Número de Lote</field>
+        <field name="code">stock.lot.numerdoc.lote</field>
+        <field name="prefix">LOT-</field>
+        <field name="padding">6</field>
+        <field name="company_id" eval="False" />
+    </record>
+
+    <!-- Vista formulario del wizard lot.label.layout -->
+    <record id="lot_label_layout_form" model="ir.ui.view">
+        <field name="name">lot.label.layout.form</field>
+        <field name="model">lot.label.layout</field>
+        <field name="arch" type="xml">
+            <form string="Elegir Formato de Etiquetas">
+                <group>
+                    <field name="lot_ids" invisible="1" />
+                    <field name="custom_quantity" />
+                    <field name="print_format_2" widget="radio" />
+                </group>
+                <footer>
+                    <button name="process" string="Imprimir" type="object" class="btn-primary" />
+                    <button string="Cancelar" class="btn-secondary" special="cancel" />
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- Acción ventana para abrir el wizard -->
+    <record id="action_open_lot_label_layout_window" model="ir.actions.act_window">
+        <field name="name">Elegir Formato de Etiquetas</field>
+        <field name="res_model">lot.label.layout</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="lot_label_layout_form" />
+        <field name="target">new</field>
+    </record>
+
+    <!-- Reportes QWeb -->
+
+    <!-- Plantilla principal: usa el mismo motor que productlabel -->
+<template id="report_lot_label_small">
+<t t-call="web.html_container">
+        <table style="width:100%; border-collapse:collapse;">
+            <t t-set="total" t-value="len(docs)"/>
+            <t t-set="counter" t-value="0"/>
+            <t t-foreach="docs" t-as="lot">
+                <t t-call="odoo_by_axioma.report_lot_simple_label2x7"/>
+                <t t-set="counter" t-value="counter + 1"/>
+                <t t-if="counter &lt; total">
+                    <p style="page-break-after:always;"/>
+                </t>
+            </t>
+        </table>
+    </t>
+</template>
+
+    <!-- Contenedor de hoja (similar a product.report_productlabel) -->
+    <template id="report_lot_label_sheet">
+        <t t-foreach="range(page_numbers)" t-as="page">
+            <div class="o_label_sheet" style="padding: 14mm 3mm">
+                <table class="my-0 table table-sm table-borderless">
+                    <t t-foreach="range(rows)" t-as="row">
+                        <tr>
+                            <t t-foreach="range(columns)" t-as="column"> 
+                                <td>
+                                    <t t-call="odoo_by_axioma.report_lot_simple_label2x7" />
+                                </td>
+                            </t>
+                        </tr>
+                    </t>
+                </table>
+            </div>
+        </t>
+    </template>
+
+
+<template id="report_lot_simple_label2x7">
+   <t t-call="web.html_container">
+
+            <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+            <style>
+                body, div, span, td {
+                    font-family: "DejaVu Sans", "Liberation Sans", Arial, sans-serif !important;
+                }
+            </style>
+            <div class="o_label_full" style="width:100mm; height:50mm;  border:1px solid black; padding:3mm;
+                            display:flex; flex-direction:column; justify-content:space-between;
+                             margin:0;">
+                
+                <!-- Nombre del producto -->
+                <div class="o_label_name" style="font-size:10pt; font-weight:bold; margin-bottom:1mm; text-align:left;">
+                    <t t-esc="lot.product_id.display_name"/>
+                </div>
+
+                <!-- Caducidad -->
+                <div style="font-size:7pt; margin-bottom:2mm; text-align:left;">
+                    <strong>Caducidad:</strong>
+                    <t t-esc="lot.expiration_date.strftime('%Y-%m-%d') if lot.expiration_date else ''"/>
+                </div>
+
+                <!-- Contenedor QR y Barcode en fila -->
+                <div class="o_label_data" style="display:flex; flex-direction:row; justify-content:space-between; align-items:flex-start; gap:5mm;">
+
+                    <!-- QR a la izquierda -->
+                    <div style="width:40%; text-align:center; display:inline-block;">
+                        <span style="font-size:7pt; display:block; margin-bottom:1mm;">
+                            <t t-esc="lot.numero_serie_lecen"/>
+                        </span>
+                        <div style="width:22mm; height:22mm; margin:0 auto;">
+                            <div t-out="lot.numero_serie_lecen" t-options="{'widget': 'barcode', 'symbology': 'QR', 'img_style': 'width:100%; height:100%;'}"/>
+                        </div>
+                    </div>
+
+                    <!-- Barcode a la derecha -->
+                    <div style="width:55%; text-align:center; display:inline-block;align-items:center; justify-conent:center">
+                        <span style="font-size:7pt; display:block; margin-bottom:1mm;">
+                            <t t-esc="lot.product_id.barcode"/>
+                        </span>
+                        <div style="width:100%; max-width:40mm; margin:0 auto;">
+                            <div t-out="lot.product_id.barcode" t-options="{'widget': 'barcode', 'symbology': 'Code128', 'img_style': 'width:100%; height:14mm;'}"/>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Precio centrado al final -->
+                <!-- <div style="width:100%; text-align:center; font-size:16pt; font-weight:bold; white-space:nowrap; color:#000; margin-top:3mm;">
+                    <t t-set="price" t-value="lot.product_id.list_price or 0"/>
+                    <t t-esc="'$ {:,.2f}'.format(price)"/>
+                </div> -->
+            </div>
+
+    </t>
+</template>
+
+
+
+
+  <!-- Etiqueta Lote Grande -->
+<template id="report_lot_label_large">
+   <t t-call="web.html_container">
+        <table style="width:100%; border-collapse:collapse;">
+            <t t-set="total" t-value="len(docs)"/>
+            <t t-set="counter" t-value="0"/>
+            <t t-foreach="docs" t-as="lot">
+                <t t-call="odoo_by_axioma.report_lot_simple_label_large"/>
+                <t t-set="counter" t-value="counter + 1"/>
+                <t t-if="counter &lt; total">
+                    <p style="page-break-after:always;"/>
+                </t>
+            </t>
+        </table>
+    </t>
+</template>
+
+<!-- Plantilla de la etiqueta grande -->
+<template id="report_lot_simple_label_large">
+   <t t-call="web.html_container">
+
+            <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+            <style>
+                body, div, span, td {
+                    font-family: "DejaVu Sans", "Liberation Sans", Arial, sans-serif !important;
+                }
+            </style>
+            <div class="o_label_full" style="width:100mm; height:80mm; border:1px solid black; padding:3mm;
+                            display:flex; flex-direction:column; justify-content:space-between;
+                             margin:0;">
+                
+                <!-- Nombre del producto -->
+                <div class="o_label_name" style="font-size:10pt; font-weight:bold; margin-bottom:1mm; text-align:left;">
+                    <t t-esc="lot.product_id.display_name"/>
+                </div>
+
+                <!-- Caducidad -->
+                <div style="font-size:7pt; margin-bottom:2mm; text-align:left;">
+                    <strong>Caducidad:</strong>
+                    <t t-esc="lot.expiration_date.strftime('%Y-%m-%d') if lot.expiration_date else ''"/>
+                </div>
+
+                <!-- Contenedor QR y Barcode en fila -->
+                <div class="o_label_data" style="display:flex; flex-direction:row; justify-content:space-between; align-items:flex-start; gap:5mm;">
+
+                    <!-- QR a la izquierda -->
+                    <div style="width:40%; text-align:center; display:inline-block;">
+                        <span style="font-size:7pt; display:block; margin-bottom:1mm;">
+                            <t t-esc="lot.numero_serie_lecen"/>
+                        </span>
+                        <div style="width:22mm; height:22mm; margin:0 auto;">
+                            <div t-out="lot.numero_serie_lecen" t-options="{'widget': 'barcode', 'symbology': 'QR', 'img_style': 'width:100%; height:100%;'}"/>
+                        </div>
+                    </div>
+
+                    <!-- Barcode a la derecha -->
+                    <div style="width:55%; text-align:center; display:inline-block;align-items:center; justify-conent:center">
+                        <span style="font-size:7pt; display:block; margin-bottom:1mm;">
+                            <t t-esc="lot.product_id.barcode"/>
+                        </span>
+                        <div style="width:100%; max-width:40mm; margin:0 auto;">
+                            <div t-out="lot.product_id.barcode" t-options="{'widget': 'barcode', 'symbology': 'Code128', 'img_style': 'width:100%; height:14mm;'}"/>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Precio centrado al final -->
+                <!-- <div style="width:100%; text-align:center; font-size:16pt; font-weight:bold; white-space:nowrap; color:#000; margin-top:3mm;">
+                    <t t-set="price" t-value="lot.product_id.list_price or 0"/>
+                    <t t-esc="'$ {:,.2f}'.format(price)"/>
+                </div> -->
+            </div>
+
+    </t>
+</template>
+
+
+    <record id="view_inventory_list_inherit_custom" model="ir.ui.view">
+        <field name="name">inventory.list.inherit.custom</field>
+        <field name="model">stock.quant</field>
+        <field name="inherit_id" ref="stock.view_stock_quant_tree_inventory_editable"/>
+        <field name="arch" type="xml">
+
+            <!-- Ejemplo: cambiar el string de la columna 'quantity' -->
+            <xpath expr="//field[@name='lot_id']" position="attributes">
+                <attribute name="string">Número de lote</attribute>
+            </xpath>
+
+        </field>
+    </record>
+</odoo>
+
+</odoo>

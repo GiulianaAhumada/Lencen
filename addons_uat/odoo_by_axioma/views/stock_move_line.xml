@@ -1,0 +1,183 @@
+<odoo>
+    <record id="view_stock_move_line_tree_inherit_labels" model="ir.ui.view">
+        <field name="name">stock.move.line.tree.inherit.labels</field>
+        <field name="model">stock.move.line</field>
+        <field name="inherit_id" ref="stock.view_stock_move_line_detailed_operation_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//list/header" position="inside">
+                <button name="action_print_label_small"
+                        string="Imprimir Etiqueta 10x5"
+                        type="object"
+                        class="btn-primary"
+                        icon="fa-print"
+                        groups="stock.group_tracking_lot"/>
+                
+                <button name="action_print_label_large"
+                        string="Imprimir Etiqueta 10x8"
+                        type="object"
+                        class="btn-primary"
+                        icon="fa-print"
+                        groups="stock.group_tracking_lot"/>
+            </xpath>
+            <xpath expr="//list" position="inside">
+               
+                <field name="numero_serie_lecen"/>
+                <field name="ubicacion_interna" />
+
+            </xpath>
+        </field>
+    </record>
+
+<!-- Etiqueta Pequeña Move Line -->
+<template id="report_move_line_label_small">
+  <t t-call="web.html_container">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+    <style>
+      body, div, span, td {
+        font-family: "DejaVu Sans", "Liberation Sans", Arial, sans-serif !important;
+      }
+    </style>
+
+    <t t-set="total" t-value="len(docs)"/>
+    <t t-set="counter" t-value="0"/>
+    
+    <t t-foreach="docs" t-as="line">
+      <t t-set="counter" t-value="counter + 1"/>
+      
+      <div class="o_label_full"
+           style="width:100mm; height:50mm; border:1px solid black; padding:3mm;
+                  display:flex; flex-direction:column; justify-content:space-between;
+                  margin:0;">
+        
+        <!-- Nombre del producto -->
+        <div class="o_label_name" style="font-size:10pt; font-weight:bold; margin-bottom:1mm; text-align:left;">
+          <t t-esc="line.product_id.display_name"/>
+        </div>
+
+        <!-- Número de lote -->
+        <div style="font-size:7pt; margin-bottom:2mm; text-align:left;">
+          <strong>Caducidad:</strong> <t t-esc="line.expiration_date.strftime('%Y-%m-%d') if line.expiration_date else ''"/>
+        </div>
+
+        <!-- Contenedor QR y Barcode -->
+        <div class="o_label_data" style="display:flex; flex-direction:row; justify-content:space-between; align-items:flex-start; gap:5mm;">
+          <!-- QR -->
+          <div style="width:40%; text-align:center; display:inline-block;">
+            <span style="font-size:7pt; display:block; margin-bottom:1mm;">
+              <t t-esc="line.numero_serie_lecen"/>
+            </span>
+            <div style="width:22mm; height:22mm; margin:0 auto;">
+              <div t-out="line.numero_serie_lecen" t-options="{'widget': 'barcode', 'symbology': 'QR', 'img_style': 'width:100%; height:100%;'}"/>
+            </div>
+          </div>
+
+          <!-- Barcode -->
+          <div style="width:55%; text-align:center; display:inline-block; align-items:center; justify-content:center;">
+            <span style="font-size:7pt; display:block; margin-bottom:1mm;">
+              <t t-esc="line.product_id.barcode"/>
+            </span>
+            <div style="width:100%; max-width:40mm; margin:0 auto;">
+              <div t-out="line.product_id.barcode" t-options="{'widget': 'barcode', 'symbology': 'Code128', 'img_style': 'width:100%; height:14mm;'}"/>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Salto de página excepto en la última etiqueta -->
+      <t t-if="counter != total">
+        <div style="page-break-after:always;"></div>
+      </t>
+
+    </t>
+  </t>
+
+
+</template>
+
+
+<!-- Etiqueta Grande Move Line -->
+<template id="report_move_line_label_large">
+  <t t-call="web.html_container">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+    <style>
+      body, div, span, td {
+        font-family: "DejaVu Sans", "Liberation Sans", Arial, sans-serif !important;
+      }
+    </style>
+
+    <t t-set="total" t-value="len(docs)"/>
+    <t t-set="counter" t-value="0"/>
+    
+    <t t-foreach="docs" t-as="line">
+      <t t-set="counter" t-value="counter + 1"/>
+      
+      <div class="o_label_full"
+           style="width:100mm; height:80mm; border:1px solid black; padding:3mm;
+                  display:flex; flex-direction:column; justify-content:space-between;
+                  margin:0;">
+        
+        <!-- Nombre del producto -->
+        <div class="o_label_name" style="font-size:10pt; font-weight:bold; margin-bottom:1mm; text-align:left;">
+          <t t-esc="line.product_id.display_name"/>
+        </div>
+
+        <!-- Número de lote -->
+        <div style="font-size:7pt; margin-bottom:2mm; text-align:left;">
+          <strong>Caducidad:</strong> <t t-esc="line.expiration_date.strftime('%Y-%m-%d') if line.expiration_date else ''"/>
+        </div>
+
+        <!-- Contenedor QR y Barcode -->
+        <div class="o_label_data" style="display:flex; flex-direction:row; justify-content:space-between; align-items:flex-start; gap:5mm;">
+          <!-- QR -->
+          <div style="width:40%; text-align:center; display:inline-block;">
+            <span style="font-size:7pt; display:block; margin-bottom:1mm;">
+              <t t-esc="line.numero_serie_lecen"/>
+            </span>
+            <div style="width:22mm; height:22mm; margin:0 auto;">
+              <div t-out="line.numero_serie_lecen" t-options="{'widget': 'barcode', 'symbology': 'QR', 'img_style': 'width:100%; height:100%;'}"/>
+            </div>
+          </div>
+
+          <!-- Barcode -->
+          <div style="width:55%; text-align:center; display:inline-block; align-items:center; justify-content:center;">
+            <span style="font-size:7pt; display:block; margin-bottom:1mm;">
+              <t t-esc="line.product_id.barcode"/>
+            </span>
+            <div style="width:100%; max-width:40mm; margin:0 auto;">
+              <div t-out="line.product_id.barcode" t-options="{'widget': 'barcode', 'symbology': 'Code128', 'img_style': 'width:100%; height:14mm;'}"/>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Salto de página excepto en la última etiqueta -->
+      <t t-if="counter != total">
+        <div style="page-break-after:always;"></div>
+      </t>
+
+    </t>
+  </t>
+
+
+</template>
+
+
+    <!-- Acciones -->
+    <record id="report_move_line_label_small_action" model="ir.actions.report">
+        <field name="name">Etiqueta 10x5</field>
+        <field name="model">stock.move.line</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">odoo_by_axioma.report_move_line_label_small</field>
+        <field name="report_file">odoo_by_axioma.report_move_line_label_small</field>
+        <field name="print_report_name">'Etiqueta  - %s' % (object.lot_name or object.id)</field>
+    </record>
+
+    <record id="report_move_line_label_large_action" model="ir.actions.report">
+        <field name="name">Etiqueta 10x8</field>
+        <field name="model">stock.move.line</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">odoo_by_axioma.report_move_line_label_large</field>
+        <field name="report_file">odoo_by_axioma.report_move_line_label_large</field>
+        <field name="print_report_name">'Etiqueta  - %s' % (object.lot_name or object.id)</field>
+    </record>
+</odoo>

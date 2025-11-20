@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+            <record id="tax_rates_profit_list_view" model="ir.ui.view">
+                <field name="name">Escala de Alícuotas de AFIP Régimen General 4525</field>
+                <field name="model">tax.rates.profit</field>
+                <field name="arch" type="xml">
+                    <list string="Detalle">
+                        <field name="from_amount"/>
+                        <field name="to_amount"/>
+                        <field name="fixed_amount"/>
+                        <field name="plus_rate"/>
+                        <field name="min_amount_ret"/>
+                    </list>
+                </field>
+        </record>
+        <record id="tax_rates_retention_list_view" model="ir.ui.view">
+                <field name="name">Alícuotas de AFIP Régimen General 4525</field>
+                <field name="model">tax.rates.retention</field>
+                <field name="arch" type="xml">
+                    <list string="Detalle">
+                        <field name="regime"/>
+                        <field name="concept_index"/>
+                        <field name="concept_description"/>
+                        <field name="enrolled_rate"/>
+                        <field name="unenrolled_rate"/>
+                        <field name="min_not_taxable"/>
+                        <field name="enrolled_depends_scale"/>
+                        <field name="active"/>
+                    </list>
+                </field>
+        </record>
+        <record id="trl_form_view_action" model="ir.actions.act_window">
+            <field name="name">AFIP RG4525 Maestro</field>
+            <field name="res_model">tax.rates.retention</field>
+            <field name="view_mode">list,form</field>
+        </record>  
+        <record id="trp_form_view_action" model="ir.actions.act_window">
+            <field name="name">AFIP RG4525 Escala</field>
+            <field name="res_model">tax.rates.profit</field>
+            <field name="view_mode">list,form</field>
+        </record>
+            <menuitem id="tax_rates_retention_list"   action="trl_form_view_action" parent="account.menu_finance_payables" sequence="31"/>
+    <menuitem id="tax_rates_profit_list"      action="trp_form_view_action" parent="account.menu_finance_payables" sequence="32"/>
+    </data>
+</odoo>

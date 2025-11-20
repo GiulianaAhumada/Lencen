@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Acción para proveedores -->
+    <record id="apg_form_view_action" model="ir.actions.act_window">
+        <field name="name">Órdenes de pago</field>
+        <field name="res_model">account.payment.group</field>
+        <field name="view_mode">tree,form</field>
+        <field name="view_ids" eval="[(5, 0, 0), (0, 0, {'view_mode': 'tree', 'view_id': ref('apg_tree_view_supplier')}), (0, 0, {'view_mode': 'form', 'view_id': ref('apg_form_view_supplier')})]"/>
+        <field name="domain">[('partner_type','=','supplier')]</field>
+        <field name="context">{'type': 'supplier', 'default_move_type': 'in_invoice'}</field>
+    </record>
+
+    <!-- Acción para clientes -->
+    <record id="apg_form_view_customer_action" model="ir.actions.act_window">
+        <field name="name">Recibos de pago</field>
+        <field name="res_model">account.payment.group</field>
+        <field name="view_mode">tree,form</field>
+        <field name="view_ids" eval="[(5, 0, 0), (0, 0, {'view_mode': 'tree', 'view_id': ref('apg_tree_view_customer')}), (0, 0, {'view_mode': 'form', 'view_id': ref('apg_form_view_customer')})]"/>
+        <field name="domain">[('partner_type','=','customer')]</field>
+        <field name="context">{'type': 'customer', 'default_move_type': 'out_invoice'}</field>
+    </record>
+
+    <!-- Menú para proveedores -->
+    <menuitem id="account_payment_group_form"
+              action="apg_form_view_action"
+              parent="account.menu_finance_payables"
+              sequence="20" />
+
+    <!-- Menú para clientes -->
+    <menuitem id="account_payment_group_customer_form"
+              action="apg_form_view_customer_action"
+              parent="account.menu_finance_receivables"
+              sequence="15"/>
+              
+    <!-- Otra acción -->
+    <record id="trl_form_view_action" model="ir.actions.act_window">
+        <field name="name">AFIP RG4525 Maestro</field>
+        <field name="res_model">tax.rates.retention</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+
+
+    <!-- Menú para maestro de retenciones -->
+    <menuitem id="tax_rates_retention_list"
+              action="trl_form_view_action"
+              parent="account.menu_finance_payables"
+              sequence="31"/>
+
+</odoo>

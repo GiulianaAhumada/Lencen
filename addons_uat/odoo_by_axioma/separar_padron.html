@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Carga y División de Archivo de Texto</title>
+</head>
+<body>
+  <input type="file" id="fileInput" accept=".txt">
+  <button id="splitButton">Cargar y Dividir</button>
+
+  <script>
+    document.getElementById("splitButton").addEventListener("click", function() {
+      const fileInput = document.getElementById("fileInput");
+      const file = fileInput.files[0];
+      
+      if (file) {
+        splitAndDownloadBySize(file);
+      }
+    });
+
+    function downloadFile(fileBlob, fileName) {
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(fileBlob);
+      link.download = fileName;
+      link.click();
+    }
+
+    async function splitAndDownloadBySize(file) {
+      const chunkSize = 100 * 1024 * 1024; // Aproximadamente 100 MB
+      const reader = new FileReader();
+
+      reader.onload = async function(event) {
+        const content = event.target.result;
+        const encoder = new TextEncoder();
+        const text = encoder.encode(content);
+        
+        const totalChunks = Math.ceil(text.length / chunkSize);
+        let offset = 0;
+        let chunkIndex = 1;
+
+        while (offset < text.length) {
+          const chunk = text.slice(offset, offset + chunkSize);
+          const chunkBlob = new Blob([chunk], { type: 'text/plain' });
+
+          const fileName = `${file.name}_part${chunkIndex}.txt`;
+          downloadFile(chunkBlob, fileName);
+
+          offset += chunkSize;
+          chunkIndex++;
+        }
+      };
+
+      reader.readAsText(file);
+    }
+  </script>
+</body>
+</html>

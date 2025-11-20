@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="view_picking_form" model="ir.ui.view">
+        <field name="name">stock.picking.form.inherit</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@class='oe_title']" position="inside">
+                <h3 style="color: red;">
+                    Compañía de facturación del presupuesto: <span><field name="company_sale_order" readonly="1"/></span>
+                </h3>
+            </xpath>
+            <xpath expr="//group/group[2]" position="inside">
+                <field name="fecha_remito" required="1"/>
+                <field name="orden_de_compra"/>
+                <field name="num_remito_proveedor"/>
+                <field name="fecha_remito_proveedor"/>
+                <field name="company_remito" required="1"/>
+                <field name="numero_remito"/>
+                <field name="numero_remito_whit_zero"/>
+                <button name="generate_next_remito" string="Generar remito" type="object" class="fa fa-hand-o-right"/>
+            </xpath>
+        </field>
+    </record>
+    
+    <record id="vpicktree_inherit" model="ir.ui.view">
+        <field name="name">stock.picking.tree.inherit</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.vpicktree"/>
+        <field name="arch" type="xml">
+            <data>
+                <xpath expr="//field[@name='location_id']" position="after">
+                    <field name="company_remito" />
+                </xpath>
+            </data>
+        </field>
+    </record>
+</odoo>

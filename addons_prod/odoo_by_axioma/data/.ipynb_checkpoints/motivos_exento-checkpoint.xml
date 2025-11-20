@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="motivo1" model="sale.order.taxexent">
+        <field name="id_motivo">1</field>
+        <field name="id_agrupamiento">OP</field>
+        <field name="descripcion">Entrega en Transporte: Sin Perc.IBCABA</field>
+    </record>
+    <record id="motivo2" model="sale.order.taxexent">
+        <field name="id_motivo">2</field>
+        <field name="id_agrupamiento">OP</field>
+        <field name="descripcion">Entrega en Pcia. Bs.As.: Sin Perc.IBCABA</field>
+    </record>
+    <record id="motivo3" model="sale.order.taxexent">
+        <field name="id_motivo">3</field>
+        <field name="id_agrupamiento">OP</field>
+        <field name="descripcion">Service en Pcia. Bs.As.: Sin Perc.IBCABA</field>
+    </record>
+    <record id="motivo4" model="sale.order.taxexent">
+        <field name="id_motivo">4</field>
+        <field name="id_agrupamiento">OP</field>
+        <field name="descripcion">Destino Bien de uso: Sin Perc.IBCABA</field>
+    </record>
+    <record id="motivo5" model="sale.order.taxexent">
+        <field name="id_motivo">5</field>
+        <field name="id_agrupamiento">OP</field>
+        <field name="descripcion">Destino p/Fabric. Bien de uso: Sin Perc.IBCABA</field>
+    </record>
+    <record id="motivo6" model="sale.order.taxexent">
+        <field name="id_motivo">6</field>
+        <field name="id_agrupamiento">CLI</field>
+        <field name="descripcion">Constructora c/Alicuota 0: Sin Perc.IBCABA</field>
+    </record>
+    <record id="motivo7" model="sale.order.taxexent">
+        <field name="id_motivo">7</field>
+        <field name="id_agrupamiento">CLI</field>
+        <field name="descripcion">Profesional exento: Sin Perc.IBCABA</field>
+    </record>
+    <record id="motivo8" model="sale.order.taxexent">
+        <field name="id_motivo">8</field>
+        <field name="id_agrupamiento">CLI</field>
+        <field name="descripcion">Pequeño contribuyente: Sin Perc.IBCABA</field>
+    </record>
+    <record id="motivo9" model="sale.order.taxexent">
+        <field name="id_motivo">9</field>
+        <field name="id_agrupamiento">CLI</field>
+        <field name="descripcion">Agente recaudacion IBCABA: Sin Perc.IBCABA</field>
+    </record>
+    <record id="motivo10" model="sale.order.taxexent">
+        <field name="id_motivo">10</field>
+        <field name="id_agrupamiento">CLI</field>
+        <field name="descripcion">Certif. no percepciÛn IBCABA: Sin Perc.IBCABA</field>
+    </record>
+    <record id="motivo11" model="sale.order.taxexent">
+        <field name="id_motivo">11</field>
+        <field name="id_agrupamiento">OP</field>
+        <field name="descripcion">Destino Obra Nueva Exenta: Sin Perc.IBCABA</field>
+    </record>
+    <record id="motivo12" model="sale.order.taxexent">
+        <field name="id_motivo">12</field>
+        <field name="id_agrupamiento">z</field>
+        <field name="descripcion">Instalación de equipos</field>
+    </record>
+    <record id="motivo13" model="sale.order.taxexent">
+        <field name="id_motivo">13</field>
+        <field name="id_agrupamiento">z</field>
+        <field name="descripcion">Conductos</field>
+    </record>
+    <record id="motivo14" model="sale.order.taxexent">
+        <field name="id_motivo">14</field>
+        <field name="id_agrupamiento">z</field>
+        <field name="descripcion">Equipos</field>
+    </record>
+    <record id="motivo15" model="sale.order.taxexent">
+        <field name="id_motivo">15</field>
+        <field name="id_agrupamiento">CLI</field>
+        <field name="descripcion">Padron Unificado IBCABA: Alicuota diferencial.</field>
+    </record>
+    <record id="motivo16" model="sale.order.taxexent">
+        <field name="id_motivo">16</field>
+        <field name="id_agrupamiento">OP</field>
+        <field name="descripcion">Sin Perc.IBCABA: Dictamen No-2016-24743486-AGIP</field>
+    </record>
+</odoo>

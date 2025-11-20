@@ -1,0 +1,27 @@
+<odoo>
+    <record id="view_intiza_contactos_report_form" model="ir.ui.view">
+        <field name="name">intiza.contactos.report.form</field>
+        <field name="model">intiza.contactos.report</field>
+        <field name="arch" type="xml">
+            <form string="Exportar Contactos - Intiza">
+                <group>
+                     <field name="file_data" filename="file_name" readonly="1"/>
+                </group>
+                <footer>
+                    <button name="generar_excel_contactos" type="object" string="Generar Archivo Excel" class="btn-primary"/>
+                
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="action_intiza_contactos_report" model="ir.actions.act_window">
+        <field name="name">Exportar Contactos Intiza</field>
+        <field name="res_model">intiza.contactos.report</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="menu_intiza_contactos_root" name="Contactos Intiza" sequence="50"/>
+    <menuitem id="menu_intiza_contactos" name="Exportar Contactos" parent="menu_intiza_contactos_root" action="action_intiza_contactos_report"/>
+
+</odoo>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="afip_arciba_report_list_view" model="ir.ui.view">
+            <field name="name">Reporte de retención de IIBB CABA</field>
+            <field name="model">afip.arciba.report</field>
+            <field name="arch" type="xml">
+                <list string="Detalle">
+                    <header>
+                        <button type="object" name="descarga_reporte_rp" string="Descarga ARCIBA R+P" class="oe_highlight"/>
+                        <button type="object" name="descarga_reporte_nc" string="Descarga ARCIBA NC" class="oe_highlight"/>
+                    </header>
+                    <field name="id"/>
+                    <field name="move_name"/>
+                    <field name="importe"/>
+                    <field name="partner"/>
+                    <field name="tipo_operacion"/>
+                </list>
+            </field>
+    </record>
+
+    <record id="afip_arciba_form_view_action" model="ir.actions.act_window">
+        <field name="name">Reporte ARCIBA</field>
+        <field name="res_model">afip.arciba.report</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <menuitem id="afip_arciba_report_form" action="afip_arciba_form_view_action" parent="l10n_ar.account_reports_ar_statements_menu" sequence="50"/>
+</odoo>

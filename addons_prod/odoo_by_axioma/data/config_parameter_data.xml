@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="param_fecha_agip_procesados" model="ir.config_parameter">
+        <field name="key">fecha_agip_procesados</field>
+        <field name="value" eval="time.strftime('%d-%m-%Y')"/>
+    </record>
+    <!-- <record id="param_fecha_agip_procesados" model="ir.config_parameter">
+        <field name="key">id_diario_ret_gan_aplicada</field>
+        <field name="value">27</field> 
+    </record>
+    <record id="param_fecha_agip_procesados" model="ir.config_parameter">
+        <field name="key">id_diario_ret_gan_sufrida</field>
+        <field name="value">33</field> 
+    </record>
+    <record id="param_fecha_agip_procesados" model="ir.config_parameter">
+        <field name="key">id_diario_ret_iibb_aplicada</field>
+        <field name="value">26</field> 
+    </record>
+    <record id="param_fecha_agip_procesados" model="ir.config_parameter">
+        <field name="key">id_diario_ret_iibb_sufrida</field>
+        <field name="value">28</field> 
+    </record>
+    <record id="param_fecha_agip_procesados" model="ir.config_parameter">
+        <field name="key">id_diario_ret_suss_aplicada</field>
+        <field name="value">34</field> 
+    </record>
+    <record id="param_fecha_agip_procesados" model="ir.config_parameter">
+        <field name="key">id_diario_ret_suss_sufrida</field>
+        <field name="value">35</field> 
+    </record>
+    <record id="param_fecha_agip_procesados" model="ir.config_parameter">
+        <field name="key">id_met_pago_out_ret_gan</field>
+        <field name="value">28</field> 
+    </record>
+    <record id="param_fecha_agip_procesados" model="ir.config_parameter">
+        <field name="key">id_met_pago_out_ret_iibb</field>
+        <field name="value">26</field> 
+    </record>
+-->
+    
+</odoo>

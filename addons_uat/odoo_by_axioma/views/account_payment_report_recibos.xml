@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <template id="odoo_by_axioma.payment_report_template_recibos">
+        <t t-call="web.html_container">
+            <t t-set="o" t-value="docs and docs[0]"/>
+            <t t-set="partner" t-value="o.partner_id"/>
+            <t t-set="partner_label" t-value="'Cliente' if o.partner_type == 'customer' else 'Proveedor'"/>
+            <t t-set="titulo" t-value="'Recibo de Pago' if o.partner_type == 'customer' else 'Órden de Pago'"/>
+                <t t-call="web.external_layout">
+                <div class="page">
+                    <div t-if="partner" style="margin-bottom: 20px;">
+                        <h3><t t-esc="partner_label"/>: <t t-esc="partner.name"/></h3>
+                    </div>
+                    
+                    <h2 style="text-align: center; font-weight: bold;">
+                        <t t-esc="titulo"/>
+                    </h2>
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th>Pago</th>
+                                <th>Fecha del Pago</th>
+                                <th>Detalle</th>
+                                <th>Importe</th>
+                                <th>Método de pago</th>
+                                <th>Número de cheque/retención</th>
+                                <th>Fecha de Pago Diferido</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-set="total_amount" t-value="0"/>
+                            <t t-foreach="docs" t-as="payment">
+                                <tr>
+                                    <td t-esc="payment.name"/>
+                                    <td t-esc="payment.date"/>
+                                    <td t-esc="payment.memo or ''"/>
+                                    <td>
+                                      <span t-field="payment.amount" t-options="{'widget': 'monetary', 'display_currency': payment.currency_id}"/>
+                                    </td>
+                                    <td t-esc="payment.payment_method_line_id.name"/>
+                                    <td t-esc="payment.l10n_latam_new_check_ids.name or payment.ret_number or ''"/>
+                                    <td t-esc="payment.l10n_latam_new_check_ids.payment_date or ''"/>
+                                </tr>
+                                <t t-set="total_amount" t-value="total_amount + payment.amount"/>
+                            </t>
+                        </tbody> 
+                        <tfoot>
+                            <tr>
+                                <td colspan="3" style="font-weight: bold;">Total:</td>
+                                <td t-esc="total_amount" t-options="{'widget': 'monetary', 'display_currency': payment.currency_id}" style="font-weight: bold;"/>
+                                <td colspan="2"/>
+                                <td/>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>

@@ -1,0 +1,53 @@
+<odoo>
+    <!-- 
+    <record id="cash_account" model="account.account">
+        <field name="name">Caja General</field>
+        <field name="code">101001</field>
+        <field name="company_id" ref="base.main_company"/>
+    </record>-->
+
+    <!-- Definir el diario de tipo "cash" -->
+
+  <record id="Retenciones_SUSS_Sufridas" model="account.journal">
+    <field name="name">Retenciones SUSS Sufridas</field>
+    <field name="code">GANA3</field>
+    <field name="type">cash</field> <!-- Tipo del diario: cash -->
+    <field name="company_id" ref="base.main_company"/>
+    <field name="currency_id" ref="base.ARS"/> <!-- Moneda Peso Argentino -->
+</record>
+
+<record id="Retenciones_SUSS_Aplicadas" model="account.journal">
+    <field name="name">Retenciones SUSS Aplicadas</field>
+    <field name="code">GANA2</field>
+    <field name="type">cash</field> <!-- Tipo del diario: cash -->
+    <field name="company_id" ref="base.main_company"/>
+    <field name="currency_id" ref="base.ARS"/> <!-- Moneda Peso Argentino -->
+</record>
+
+<record id="Retenciones_IIBB_Sufridas_BA" model="account.journal">
+    <field name="name">Retenciones IIBB Sufridas BA</field>
+    <field name="code">RetSu</field>
+    <field name="type">cash</field> <!-- Tipo del diario: cash -->
+    <field name="company_id" ref="base.main_company"/>
+    <field name="currency_id" ref="base.ARS"/> <!-- Moneda Peso Argentino -->
+</record>
+
+<record id="Retenciones_IIBB_Sufridas_CABA" model="account.journal">
+    <field name="name">Retenciones IIBB Sufridas CABA</field>
+    <field name="code">RetS1</field>
+    <field name="type">cash</field> <!-- Tipo del diario: cash -->
+    <field name="company_id" ref="base.main_company"/>
+    <field name="currency_id" ref="base.ARS"/> <!-- Moneda Peso Argentino -->
+</record>
+
+<record id="Retenciones_de_Ganancias_Sufridas" model="account.journal">
+    <field name="name">Retenciones de Ganancias Sufridas</field>
+    <field name="code">GANA1</field>
+    <field name="type">cash</field> <!-- Tipo del diario: cash -->
+    <field name="company_id" ref="base.main_company"/>
+    <field name="currency_id" ref="base.ARS"/> <!-- Moneda Peso Argentino -->
+</record>
+   
+
+    
+</odoo>

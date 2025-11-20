@@ -1,0 +1,80 @@
+<odoo>
+    <!-- Vista del wizard -->
+    <record id="view_intiza_facturas_report_form" model="ir.ui.view">
+        <field name="name">intiza.facturas.report.form</field>
+        <field name="model">intiza.facturas.report</field>
+        <field name="arch" type="xml">
+            <form string="Exportar Facturas - Intiza">
+                <group>
+                     <field name="file_data" filename="file_name"/>
+                </group>
+                <footer>
+                    <button name="generar_excel_facturas" type="object" string="Generar Archivo Excel" class="btn-primary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- Acción del wizard -->
+    <record id="action_intiza_facturas_report" model="ir.actions.act_window">
+        <field name="name">Exportar Facturas Intiza</field>
+        <field name="res_model">intiza.facturas.report</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <!-- Menú raíz 
+    <menuitem id="menu_intiza_facturas_root" name="Facturas Intiza" sequence="51"/>-->
+
+    <!-- Menú para el wizard 
+    <menuitem id="menu_intiza_facturas" name="Exportar Facturas" parent="menu_intiza_facturas_root" action="action_intiza_facturas_report"/>-->
+
+    <!-- Vista tree del historial -->
+    <record id="view_intiza_facturas_archivo_tree" model="ir.ui.view">
+        <field name="name">intiza.facturas.archivo.tree</field>
+        <field name="model">intiza.facturas.archivo</field>
+        <field name="arch" type="xml">
+            <tree string="Archivos de Facturas Intiza" create="false">
+                <field name="fecha"/>
+                <field name="file_name"/>
+                <field name="file_data" filename="file_name"/>
+            </tree>
+        </field>
+    </record>
+
+<record id="view_intiza_facturas_archivo_form" model="ir.ui.view">
+    <field name="name">intiza.facturas.archivo.form</field>
+    <field name="model">intiza.facturas.archivo</field>
+    <field name="arch" type="xml">
+       <form string="Archivo Factura Intiza">
+            <sheet>
+                <group col="2">
+                    <group>
+                        <field name="fecha"/>
+                        <field name="file_name"/>
+                    </group>
+                    <group>
+                        <field name="file_data" filename="file_name"/>
+                    </group>
+                </group>
+            </sheet>
+        </form>
+    </field>
+</record>
+
+        <!-- Acción del historial -->
+    <record id="action_intiza_facturas_archivo" model="ir.actions.act_window">
+        <field name="name">Historial de Archivos</field>
+        <field name="res_model">intiza.facturas.archivo</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+
+    <!-- Menú para el historial
+    <menuitem id="menu_intiza_facturas_archivos"
+            name="Historial de Archivos"
+            parent=""
+            action="action_intiza_facturas_archivo"
+            groups="base.group_no_one"/> -->
+
+</odoo>

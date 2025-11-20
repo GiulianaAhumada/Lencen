@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <template id="odoo_by_axioma.payment_report_template_ordenes">
+        <t t-call="web.html_container">
+            <t t-call="web.external_layout">
+                <div class="page">
+                     <!-- Obtener el Partner (asumiendo que todos los pagos son del mismo) -->
+                    <t t-set="partner" t-value="docs and docs[0].partner_id or False"/>
+                    
+                    <!-- Mostrar Nombre del Partner y Fecha Actual -->
+                    <div t-if ="partner" style="margin-bottom: 20px;">
+                        <h3>Proveedor: <t t-esc="partner and partner.name"/></h3>
+                    </div>
+                    
+                    <h2 style="text-align: center; color: #875A7B;">Ordenes de Pagos</h2>
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th>Pago</th>
+                                <th>Fecha del Pago</th>
+                                <th>Detalle</th>
+                                <th>Importe</th>
+                                <th>Método de pago</th>
+                                <th>Número de cheque/retención</th>
+                                <th>Fecha de Pago Diferido</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-set="total_amount" t-value="0"/>
+                            <t t-foreach="docs" t-as="payment">
+                                <tr>
+                                    <td t-esc="payment.name" />
+                                    <td t-esc="payment.date" />
+                                    <td t-esc="payment.ref or ''" />
+                                    <td t-esc="payment.amount" />
+                                    <td t-esc="payment.payment_method_line_id.name"/>
+                                    <td t-esc="payment.l10n_latam_check_number or payment.retention_number or ''"/>
+                                    <td t-esc="payment.l10n_latam_check_payment_date or ''" />
+                                </tr>
+                                <t t-set="total_amount" t-value="total_amount + payment.amount"/>
+                            </t>
+                        </tbody> 
+                        <tfoot>
+                            <tr>
+                                <td colspan="3" style="font-weight: bold;">Total:</td>
+                                <td t-esc="total_amount" style="font-weight: bold;"/>
+                                <td colspan="2"></td>
+                                <td></td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>

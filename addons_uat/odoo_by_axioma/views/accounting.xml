@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+<record id="res_config_settings_view_form_agip" model="ir.ui.view">
+    <field name="name">res.config.settings.view.form.agip</field>
+    <field name="model">res.config.settings</field>
+    <field name="arch" type="xml">
+        <form string="Carga de Padrón AGIP" class="oe_form_configuration" style="height: 100vh;">
+            <div class="d-flex justify-content-center align-items-center" style="width: 40%; margin: auto; background-color: #f9fafb; padding: 30px; border-radius: 8px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); border: 1px solid #d3d3d3;">
+                <div class="row d-flex justify-content-center w-100">
+                    <h2 class="text-center mb-4 text-primary">Carga de Padrón AGIP</h2>
+                    <group name="main" class="w-100">
+                        <!-- Campos del formulario -->
+                        <field name="csv_file" string="Archivo CSV" style="display: flex; justify-content: flex-end;" widget="binary"/>
+                        <field name="message" invisible="not message"/>
+                        <field name="data" invisible="not data"/>
+                        <field name="fecha_actual" string="Fecha de última ejecución exitosa:"/>
+                        
+                        <!-- Botones alineados a la derecha -->
+                        <div class="d-flex justify-content-between mt-4">
+                            <button name="actualizar_clientes_forzar_from_settings" string="Actualizar clientes" type="object" class="btn btn-primary"/>
+                            <a href="https://drive.google.com/file/d/1G5FmPfM8p34QmcOWj6LuwV3SukchFIAm/view?usp=sharing" target="_blank" class="btn btn-secondary">
+                                Descargar Separar Padrón
+                            </a>
+                        </div>
+                    </group>
+                </div>
+            </div>
+        </form>
+    </field>
+</record>
+
+    <record id="action_res_config_settings_agip" model="ir.actions.act_window">
+        <field name="name">Padron AGIP</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="res_config_settings_view_form_agip"/>
+        <field name="target">current</field>
+        <field name="context">{}</field>
+    </record>
+
+    <menuitem id="menu_res_config_settings_agip" 
+              name="AGIP" 
+              action="action_res_config_settings_agip" 
+              sequence="21"
+              web_icon="odoo_by_axioma,static/description/icon.png"/>
+</odoo>

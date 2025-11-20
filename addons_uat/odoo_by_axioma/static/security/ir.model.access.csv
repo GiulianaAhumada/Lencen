@@ -1,0 +1,8 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_account_payment_group,access.account.payment.group,model_account_payment_group,,1,1,1,1
+access_tax_rates_retention,access.tax.rates.retention,model_tax_rates_retention,,1,1,1,1
+access_tax_rates_profit,access.tax.rates.profit,model_tax_rates_profit,,1,1,1,1
+access_padron_agipp,access.padron.agip,model_agip_padron,,1,1,1,1
+access_agip_mensaje_wizard,agip.mensaje.wizard.model,model_agip_mensaje_wizard,,1,1,1,1
+access_afip_arciba_report,afip.arciba.report.model,model_afip_arciba_report,,1,1,1,1
+access_afip_sicore_report,afip.sicore.report.model,model_afip_sicore_report,,1,1,1,1

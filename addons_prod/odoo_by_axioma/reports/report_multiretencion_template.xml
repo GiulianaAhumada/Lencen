@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <template id="odoo_by_axioma.report_certificado_multiretencion">
+            <t t-call="web.html_container">
+                <t t-call="web.external_layout">
+                    <t t-foreach="docs" t-as="doc">
+                        <div class="page">
+                            <!-- ENCABEZADO -->
+                            <div class="text-center mb-3">
+                                <h3 class="fw-bold">Certificado de Retención</h3>
+                            </div>
+            
+                            <div class="mb-3">
+                                <div style="background-color: #D3D3D3; font-weight: bold; padding: 5px; text-align: center;">
+                                    SUJETO RETENIDO
+                                </div>
+                                <div class="row mt-1">
+                                    <div class="col-6">
+                                        <strong t-field="doc.partner_id.name"/><br/>
+                                        <span t-field="doc.partner_id.street"/><br/>
+                                        <span t-field="doc.partner_id.city"/> (<span t-field="doc.partner_id.state_id.code"/>) 
+                                        <span t-field="doc.partner_id.zip"/><br/>
+                                        Argentina<br/>
+                                        <span t-field="doc.partner_id.email"/>
+                                    </div>
+                                    <div class="col-6">
+                                        <strong>CUIT:</strong> <span t-field="doc.partner_id.vat"/><br/>
+                                        <strong>Condición IVA:</strong> <span t-esc="doc.partner_id.l10n_ar_afip_responsibility_type_id.name"/>
+                                    </div>
+                                </div>
+                                <hr style="margin-top: 10px;"/>
+                            </div>
+            
+                            <!-- INFORMACIÓN DE RETENCIÓN -->
+                            <t t-foreach="doc.payment_ids" t-as="payment">
+                                <t t-if="payment.payment_ret_type in ('ret_iibb', 'ret_gan')">
+                                    <div style="background-color: #D9D9D9; text-align: center; font-weight: bold; padding: 5px; border-radius: 6px; margin-top: 20px; margin-bottom: 10px;">
+                                    RETENCIÓN
+                                    </div>
+                                    <div>
+                                        <div><strong>Número de Retención:</strong> <span t-field="payment.retention_number"/></div>
+                                        <div><strong>Fecha de Retención:</strong> <span t-field="payment.date" t-options="{'widget': 'date'}"/></div>
+                                        <div>
+                                            <strong>Concepto:</strong>
+                                            <t t-if="payment.payment_ret_type == 'ret_iibb'">
+                                                Certificado de Retención Impuesto sobre los Ingresos Brutos
+                                            </t>
+                                            <t t-elif="payment.payment_ret_type == 'ret_gan'">
+                                                Certificado de Retención Impuesto a las Ganancias
+                                            </t>
+                                            <t t-else="">
+                                                <span t-field="payment.journal_id.name"/>
+                                            </t>
+                                        </div>                                    <div><strong>Base Imponible:</strong> <span t-field="payment.retention_net_amount" t-options="{'widget': 'monetary', 'display_currency': doc.currency_id}"/></div>
+                                        <div><strong>Alícuota:</strong> <span t-field="payment.alicuota_ret_iibb_aplicada"/></div>
+                                        <div><strong>Importe Retenido:</strong> <span t-field="payment.amount" t-options="{'widget': 'monetary', 'display_currency': doc.currency_id}"/></div>
+                                    </div>
+                                </t>
+                            </t>
+                            <!-- ORIGEN -->
+                            <div style="background-color: #D9D9D9; text-align: center; font-weight: bold; padding: 5px; border-radius: 6px; margin-top: 20px; margin-bottom: 10px;">
+                                COMPROBANTE QUE ORIGINA LA RETENCIÓN
+                            </div>
+                            <div>
+                                <div><strong>Orden de Pago:</strong> <span t-esc="doc.name"/></div>
+                                <div><strong>Fecha Orden de Pago:</strong> <span t-field="doc.payment_date" t-options="{'widget': 'date'}"/></div>
+                            </div>
+
+                            
+                            <div class="row mt-5">
+                                <div class="col-4 text-center">
+                                    <hr style="width: 80%; margin: 0 auto 5px auto;"/>
+                                    <p style="margin: 0;">Firma</p>
+                                </div>
+                                <div class="col-4 text-center">
+                                    <hr style="width: 80%; margin: 0 auto 5px auto;"/>
+                                    <p style="margin: 0;">Aclaración</p>
+                                </div>
+                                <div class="col-4 text-center">
+                                    <hr style="width: 80%; margin: 0 auto 5px auto;"/>
+                                    <p style="margin: 0;">Fecha</p>
+                                </div>
+                            </div>
+                           
+                        </div>
+                    </t>
+                </t>
+            </t>  
+    </template>
+</odoo>

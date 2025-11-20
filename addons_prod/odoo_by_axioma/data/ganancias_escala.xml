@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+<record id="profit_profit_1" model="tax.rates.profit">
+        <field name="from_amount">0</field>
+        <field name="to_amount">8000</field>
+        <field name="fixed_amount">0</field>
+        <field name="plus_rate">5</field>
+        <field name="min_amount_ret">0</field>
+    </record>
+    <record id="profit_2" model="tax.rates.profit">
+        <field name="from_amount">8000</field>
+        <field name="to_amount">16000</field>
+        <field name="fixed_amount">400</field>
+        <field name="plus_rate">9</field>
+        <field name="min_amount_ret">8000</field>
+    </record>
+    <record id="profit_3" model="tax.rates.profit">
+        <field name="from_amount">16000</field>
+        <field name="to_amount">24000</field>
+        <field name="fixed_amount">1120</field>
+        <field name="plus_rate">12</field>
+        <field name="min_amount_ret">16000</field>
+    </record>
+    <record id="profit_4" model="tax.rates.profit">
+        <field name="from_amount">24000</field>
+        <field name="to_amount">32000</field>
+        <field name="fixed_amount">2080</field>
+        <field name="plus_rate">15</field>
+        <field name="min_amount_ret">24000</field>
+    </record>
+    <record id="profit_5" model="tax.rates.profit">
+        <field name="from_amount">32000</field>
+        <field name="to_amount">48000</field>
+        <field name="fixed_amount">3280</field>
+        <field name="plus_rate">19</field>
+        <field name="min_amount_ret">32000</field>
+    </record>
+    <record id="profit_6" model="tax.rates.profit">
+        <field name="from_amount">48000</field>
+        <field name="to_amount">64000</field>
+        <field name="fixed_amount">6320</field>
+        <field name="plus_rate">23</field>
+        <field name="min_amount_ret">48000</field>
+    </record>
+    <record id="profit_7" model="tax.rates.profit">
+        <field name="from_amount">64000</field>
+        <field name="to_amount">96000</field>
+        <field name="fixed_amount">10000</field>
+        <field name="plus_rate">27</field>
+        <field name="min_amount_ret">64000</field>
+    </record>
+    <record id="profit_8" model="tax.rates.profit">
+        <field name="from_amount">96000</field>
+        <field name="to_amount">999999999</field>
+        <field name="fixed_amount">18640</field>
+        <field name="plus_rate">31</field>
+        <field name="min_amount_ret">96000</field>
+    </record>
+</odoo>

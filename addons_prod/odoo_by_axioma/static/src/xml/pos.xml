@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-inherit="point_of_sale.EditListPopup" t-inherit-mode="extension">
+        <xpath expr="//button[@t-on-click='confirm']" position="replace">
+            <button class="btn btn-success btn-lg lh-lg o-default-button" t-on-click="confirm">
+              prueba
+            </button>
+        </xpath>
+
+        <xpath expr="//t[@t-set-slot='header']" position="inside">
+            <p style="color:red;">pruebaa</p>
+        </xpath>
+    </t>
+</templates>

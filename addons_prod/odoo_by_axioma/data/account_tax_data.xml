@@ -1,0 +1,705 @@
+<?xml version="1.0" ?>
+<odoo>
+   <data noupdate="1">
+        <!-- Grupos de impuestos -->
+        <record id="retencion_iibb" model="account.tax.group">
+            <field name="name">retencion_iibb</field>
+            <field name="country_id" ref="base.ar"/> <!-- País definido -->
+        </record>
+        <record id="perc_iibb_caba" model="account.tax.group">
+            <field name="name">perc_iibb_caba</field>
+            <field name="country_id" ref="base.ar"/> <!-- País definido -->
+        </record>
+        <record id="tax_group_iva" model="account.tax.group">
+            <field name="name">IVA</field>
+            <field name="country_id" ref="base.ar"/> <!-- País definido -->
+        </record>
+        <record id="arba_ret" model="account.tax.group">
+            <field name="name">ARBA Ret </field>
+            <field name="country_id" ref="base.ar"/> <!-- País definido -->
+        </record>
+        <record id="arba_perc" model="account.tax.group">
+            <field name="name">ARBA Perc </field>
+            <field name="country_id" ref="base.ar"/> <!-- País definido -->
+        </record>
+        
+        <!-- Impuestos -->
+        <!-- Percepciones ARBA -->
+        <record id="tax_arba_percepcion_0_01" model="account.tax">
+            <field name="name">ARBA Percepción (0,01%)</field>
+            <field name="amount">0.01</field>
+            <field name="type_tax_use">sale</field>
+            <field name="invoice_label">Retención ARBA</field>
+           <field name="is_perception">True</field>
+            <field name="tax_group_id" ref="arba_perc"/>
+            <field name="amount_type">percent</field>
+            <field name="sequence">1</field>
+            <field name="country_id" ref="base.ar"/>
+        </record>
+        <record id="tax_arba_percepcion_0_1" model="account.tax">
+            <field name="name">ARBA Percepción (0,1%)</field>
+            <field name="amount">0.1</field>
+            <field name="type_tax_use">sale</field>
+            <field name="invoice_label">Retención ARBA</field>
+            <field name="is_perception">True</field>
+            <field name="tax_group_id" ref="arba_perc"/>
+            <field name="amount_type">percent</field>
+            <field name="sequence">1</field>
+            <field name="country_id" ref="base.ar"/>
+        </record>
+        <record id="tax_arba_percepcion_0_2" model="account.tax">
+            <field name="name">ARBA Percepción (0,2%)</field>
+            <field name="amount">0.2</field>
+            <field name="type_tax_use">sale</field>
+            <field name="invoice_label">Retención ARBA</field>
+            <field name="is_perception">True</field>
+            <field name="tax_group_id" ref="arba_perc"/>
+            <field name="amount_type">percent</field>
+            <field name="sequence">1</field>
+            <field name="country_id" ref="base.ar"/>
+        </record>
+        <record id="tax_arba_percepcion_0_5" model="account.tax">
+            <field name="name">ARBA Percepción (0,5%)</field>
+            <field name="amount">0.5</field>
+            <field name="type_tax_use">sale</field>
+            <field name="invoice_label">Retención ARBA</field>
+            <field name="is_perception">True</field>
+            <field name="tax_group_id" ref="arba_perc"/>
+            <field name="amount_type">percent</field>
+            <field name="sequence">1</field>
+            <field name="country_id" ref="base.ar"/>
+        </record>
+        <record id="tax_arba_percepcion_0_75" model="account.tax">
+            <field name="name">ARBA Percepción (0,75%)</field>
+            <field name="amount">0.75</field>
+            <field name="type_tax_use">sale</field>
+            <field name="invoice_label">Retención ARBA</field>
+            <field name="is_perception">True</field>
+            <field name="tax_group_id" ref="arba_perc"/>
+            <field name="amount_type">percent</field>
+            <field name="sequence">1</field>
+            <field name="country_id" ref="base.ar"/>
+        </record>
+        <record id="tax_arba_percepcion_1" model="account.tax">
+            <field name="name">ARBA Percepción (1%)</field>
+            <field name="amount">1.0</field>
+            <field name="type_tax_use">sale</field>
+            <field name="invoice_label">Retención ARBA</field>
+            <field name="is_perception">True</field>
+            <field name="tax_group_id" ref="arba_perc"/>
+            <field name="amount_type">percent</field>
+            <field name="sequence">1</field>
+            <field name="country_id" ref="base.ar"/>
+        </record>
+        <record id="tax_arba_percepcion_1_5" model="account.tax">
+            <field name="name">ARBA Percepción (1,5%)</field>
+            <field name="amount">1.5</field>
+            <field name="type_tax_use">sale</field>
+            <field name="invoice_label">Retención ARBA</field>
+            <field name="is_perception">True</field>
+            <field name="tax_group_id" ref="arba_perc"/>
+            <field name="amount_type">percent</field>
+            <field name="sequence">1</field>
+            <field name="country_id" ref="base.ar"/>
+        </record>
+        <record id="tax_arba_percepcion_2" model="account.tax">
+            <field name="name">ARBA Percepción (2,0%)</field>
+            <field name="amount">2.0</field>
+            <field name="type_tax_use">sale</field>
+            <field name="invoice_label">Retención ARBA</field>
+            <field name="is_perception">True</field>
+            <field name="tax_group_id" ref="arba_perc"/>
+            <field name="amount_type">percent</field>
+            <field name="sequence">1</field>
+            <field name="country_id" ref="base.ar"/>
+        </record>
+        <record id="tax_arba_percepcion_2_5" model="account.tax">
+            <field name="name">ARBA Percepción (2.5%)</field>
+            <field name="amount">2.5</field>
+            <field name="invoice_label">Retención ARBA</field>
+             <field name="is_perception">True</field>
+            <field name="type_tax_use">sale</field>
+            <field name="tax_group_id" ref="arba_perc"/>
+            <field name="amount_type">percent</field>
+            <field name="sequence">1</field>
+            <field name="country_id" ref="base.ar"/>
+        </record>
+        <record id="tax_arba_percepcion_3" model="account.tax">
+            <field name="name">ARBA Percepción (3,0%)</field>
+            <field name="amount">3.0</field>
+            <field name="type_tax_use">sale</field>
+            <field name="invoice_label">Retención ARBA</field>
+            <field name="is_perception">True</field>
+            <field name="tax_group_id" ref="arba_perc"/>
+            <field name="amount_type">percent</field>
+            <field name="sequence">1</field>
+            <field name="country_id" ref="base.ar"/>
+        </record>
+        <record id="tax_arba_percepcion_3_5" model="account.tax">
+            <field name="name">ARBA Percepción (3,5%)</field>
+            <field name="amount">3.5</field>
+            <field name="type_tax_use">sale</field>
+            <field name="invoice_label">Retención ARBA</field>
+            <field name="is_perception">True</field>
+            <field name="tax_group_id" ref="arba_perc"/>
+            <field name="amount_type">percent</field>
+            <field name="sequence">1</field>
+            <field name="country_id" ref="base.ar"/>
+        </record>
+        <record id="tax_arba_percepcion_4" model="account.tax">
+            <field name="name">ARBA Percepción (4%)</field>
+            <field name="amount">4.0</field>
+            <field name="type_tax_use">sale</field>
+            <field name="invoice_label">Retención ARBA</field>
+            <field name="is_perception">True</field>
+            <field name="tax_group_id" ref="arba_perc"/>
+            <field name="amount_type">percent</field>
+            <field name="sequence">1</field>
+            <field name="country_id" ref="base.ar"/>
+        </record>
+        <record id="tax_arba_percepcion_4_5" model="account.tax">
+            <field name="name">ARBA Percepción (4,5%)</field>
+            <field name="amount">4.5</field>
+            <field name="type_tax_use">sale</field>
+            <field name="invoice_label">Retención ARBA</field>
+            <field name="is_perception">True</field>
+            <field name="tax_group_id" ref="arba_perc"/>
+            <field name="amount_type">percent</field>
+            <field name="sequence">1</field>
+            <field name="country_id" ref="base.ar"/>
+        </record>
+        <record id="tax_arba_percepcion_5" model="account.tax">
+            <field name="name">ARBA Percepción (5%)</field>
+            <field name="invoice_label">Retención ARBA</field>
+            <field name="is_perception">True</field>
+            <field name="amount">5.0</field>
+            <field name="type_tax_use">sale</field>
+            <field name="tax_group_id" ref="arba_perc"/>
+            <field name="amount_type">percent</field>
+            <field name="sequence">1</field>
+            <field name="country_id" ref="base.ar"/>
+        </record>
+        <record id="tax_arba_percepcion_6" model="account.tax">
+            <field name="name">ARBA Percepción (6%)</field>
+            <field name="amount">6</field>
+            <field name="type_tax_use">sale</field>
+            <field name="invoice_label">Retención ARBA</field>
+            <field name="is_perception">True</field>
+            <field name="tax_group_id" ref="arba_perc"/>
+            <field name="amount_type">percent</field>
+            <field name="sequence">1</field>
+            <field name="country_id" ref="base.ar"/>
+        </record>
+        
+        <!-- Retenciones ARBA -->
+        <record id="tax_arba_retencion_0_01" model="account.tax">
+            <field name="name">ARBA Retención (0,01%)</field>
+            <field name="amount">0.01</field>
+            <field name="type_tax_use">purchase</field>
+            <field name="invoice_label">Retención ARBA</field>
+           <field name="is_perception">True</field>
+            <field name="tax_group_id" ref="arba_ret"/>
+            <field name="amount_type">percent</field>
+            <field name="sequence">1</field>
+            <field name="country_id" ref="base.ar"/>
+        </record>
+        <record id="tax_arba_retencion_0_1" model="account.tax">
+            <field name="name">ARBA Retención (0,1%)</field>
+            <field name="amount">0.1</field>
+            <field name="type_tax_use">purchase</field>
+            <field name="invoice_label">Retención ARBA</field>
+            <field name="is_perception">True</field>
+            <field name="tax_group_id" ref="arba_ret"/>
+            <field name="amount_type">percent</field>
+            <field name="sequence">1</field>
+            <field name="country_id" ref="base.ar"/>
+        </record>
+        <record id="tax_arba_retencion_0_2" model="account.tax">
+            <field name="name">ARBA Retención (0,2%)</field>
+            <field name="amount">0.2</field>
+            <field name="type_tax_use">purchase</field>
+            <field name="invoice_label">Retención ARBA</field>
+            <field name="is_perception">True</field>
+            <field name="tax_group_id" ref="arba_ret"/>
+            <field name="amount_type">percent</field>
+            <field name="sequence">1</field>
+            <field name="country_id" ref="base.ar"/>
+        </record>
+        <record id="tax_arba_retencion_0_5" model="account.tax">
+            <field name="name">ARBA Retención (0,5%)</field>
+            <field name="amount">0.5</field>
+            <field name="type_tax_use">purchase</field>
+            <field name="invoice_label">Retención ARBA</field>
+            <field name="is_perception">True</field>
+            <field name="tax_group_id" ref="arba_ret"/>
+            <field name="amount_type">percent</field>
+            <field name="sequence">1</field>
+            <field name="country_id" ref="base.ar"/>
+        </record>
+        <record id="tax_arba_retencion_0_75" model="account.tax">
+            <field name="name">ARBA Retención (0,75%)</field>
+            <field name="amount">0.75</field>
+            <field name="type_tax_use">purchase</field>
+            <field name="invoice_label">Retención ARBA</field>
+            <field name="is_perception">True</field>
+            <field name="tax_group_id" ref="arba_ret"/>
+            <field name="amount_type">percent</field>
+            <field name="sequence">1</field>
+            <field name="country_id" ref="base.ar"/>
+        </record>
+        <record id="tax_arba_retencion_1" model="account.tax">
+            <field name="name">ARBA Retención (1%)</field>
+            <field name="amount">1.0</field>
+            <field name="type_tax_use">purchase</field>
+            <field name="invoice_label">Retención ARBA</field>
+            <field name="is_perception">True</field>
+            <field name="tax_group_id" ref="arba_ret"/>
+            <field name="amount_type">percent</field>
+            <field name="sequence">1</field>
+            <field name="country_id" ref="base.ar"/>
+        </record>
+        <record id="tax_arba_retencion_1_5" model="account.tax">
+            <field name="name">ARBA Retención (1,5%)</field>
+            <field name="amount">1.5</field>
+            <field name="type_tax_use">purchase</field>
+            <field name="invoice_label">Retención ARBA</field>
+            <field name="is_perception">True</field>
+            <field name="tax_group_id" ref="arba_ret"/>
+            <field name="amount_type">percent</field>
+            <field name="sequence">1</field>
+            <field name="country_id" ref="base.ar"/>
+        </record>
+        <record id="tax_arba_retencion_2" model="account.tax">
+            <field name="name">ARBA Retención (2,0%)</field>
+            <field name="amount">2.0</field>
+            <field name="type_tax_use">purchase</field>
+            <field name="invoice_label">Retención ARBA</field>
+            <field name="is_perception">True</field>
+            <field name="tax_group_id" ref="arba_ret"/>
+            <field name="amount_type">percent</field>
+            <field name="sequence">1</field>
+            <field name="country_id" ref="base.ar"/>
+        </record>
+        <record id="tax_arba_retencion_2_5" model="account.tax">
+            <field name="name">ARBA Retención (2.5%)</field>
+            <field name="amount">2.5</field>
+            <field name="invoice_label">Retención ARBA</field>
+             <field name="is_perception">True</field>
+            <field name="type_tax_use">purchase</field>
+            <field name="tax_group_id" ref="arba_ret"/>
+            <field name="amount_type">percent</field>
+            <field name="sequence">1</field>
+            <field name="country_id" ref="base.ar"/>
+        </record>
+        <record id="tax_arba_retencion_3" model="account.tax">
+            <field name="name">ARBA Retención (3,0%)</field>
+            <field name="amount">3.0</field>
+            <field name="type_tax_use">purchase</field>
+            <field name="invoice_label">Retención ARBA</field>
+            <field name="is_perception">True</field>
+            <field name="tax_group_id" ref="arba_ret"/>
+            <field name="amount_type">percent</field>
+            <field name="sequence">1</field>
+            <field name="country_id" ref="base.ar"/>
+        </record>
+        <record id="tax_arba_retencion_3_5" model="account.tax">
+            <field name="name">ARBA Retención (3,5%)</field>
+            <field name="amount">3.5</field>
+            <field name="type_tax_use">purchase</field>
+            <field name="invoice_label">Retención ARBA</field>
+            <field name="is_perception">True</field>
+            <field name="tax_group_id" ref="arba_ret"/>
+            <field name="amount_type">percent</field>
+            <field name="sequence">1</field>
+            <field name="country_id" ref="base.ar"/>
+        </record>
+        <record id="tax_arba_retencion_4" model="account.tax">
+            <field name="name">ARBA Retención (4%)</field>
+            <field name="amount">4.0</field>
+            <field name="type_tax_use">purchase</field>
+            <field name="invoice_label">Retención ARBA</field>
+            <field name="is_perception">True</field>
+            <field name="tax_group_id" ref="arba_ret"/>
+            <field name="amount_type">percent</field>
+            <field name="sequence">1</field>
+            <field name="country_id" ref="base.ar"/>
+        </record>
+        <record id="tax_arba_retencion_4_5" model="account.tax">
+            <field name="name">ARBA Retención (4,5%)</field>
+            <field name="amount">4.5</field>
+            <field name="type_tax_use">purchase</field>
+            <field name="invoice_label">Retención ARBA</field>
+            <field name="is_perception">True</field>
+            <field name="tax_group_id" ref="arba_ret"/>
+            <field name="amount_type">percent</field>
+            <field name="sequence">1</field>
+            <field name="country_id" ref="base.ar"/>
+        </record>
+        <record id="tax_arba_retencion_5" model="account.tax">
+            <field name="name">ARBA Retención (5%)</field>
+            <field name="invoice_label">Retención ARBA</field>
+            <field name="is_perception">True</field>
+            <field name="amount">5.0</field>
+            <field name="type_tax_use">purchase</field>
+            <field name="tax_group_id" ref="arba_ret"/>
+            <field name="amount_type">percent</field>
+            <field name="sequence">1</field>
+            <field name="country_id" ref="base.ar"/>
+        </record>
+        <record id="tax_arba_retencion_6" model="account.tax">
+            <field name="name">ARBA Retención (6%)</field>
+            <field name="amount">6</field>
+            <field name="type_tax_use">purchase</field>
+            <field name="invoice_label">Retención ARBA</field>
+            <field name="is_perception">True</field>
+            <field name="tax_group_id" ref="arba_ret"/>
+            <field name="amount_type">percent</field>
+            <field name="sequence">1</field>
+            <field name="country_id" ref="base.ar"/>
+        </record>
+        <!-- Impuestos -->
+        <!-- Percepción IIBB -->
+        <record id="tax_percepcion_iibb_caba_realizada_0_01" model="account.tax">
+            <field name="name">Percepción IIBB CABA Realizada (0,01%)</field>
+            <field name="amount">0.01</field>
+            <field name="type_tax_use">sale</field>
+            <field name="invoice_label">Percepción IIBB</field>
+            <field name="is_perception">True</field>
+            <field name="tax_group_id" ref="perc_iibb_caba"/>
+            <field name="amount_type">percent</field>
+            <field name="sequence">1</field>
+            <field name="country_id" ref="base.ar"/>
+        </record>
+        <record id="tax_percepcion_iibb_caba_realizada_0_1" model="account.tax">
+            <field name="name">Percepción IIBB CABA Realizada (0,1%)</field>
+            <field name="amount">0.1</field>
+            <field name="type_tax_use">sale</field>
+            <field name="invoice_label">Percepción IIBB</field>
+            <field name="is_perception">True</field>
+            <field name="tax_group_id" ref="perc_iibb_caba"/>
+            <field name="amount_type">percent</field>
+            <field name="sequence">1</field>
+            <field name="country_id" ref="base.ar"/>
+        </record>
+        <record id="tax_percepcion_iibb_caba_realizada_0_2" model="account.tax">
+            <field name="name">Percepción IIBB CABA Realizada (0,2%)</field>
+            <field name="amount">0.2</field>
+            <field name="type_tax_use">sale</field>
+            <field name="invoice_label">Percepción IIBB</field>
+            <field name="is_perception">True</field>
+            <field name="tax_group_id" ref="perc_iibb_caba"/>
+            <field name="amount_type">percent</field>
+            <field name="sequence">1</field>
+            <field name="country_id" ref="base.ar"/>
+        </record>
+        <record id="tax_percepcion_iibb_caba_realizada_0_5" model="account.tax">
+            <field name="name">Percepción IIBB CABA Realizada (0,5%)</field>
+            <field name="amount">0.5</field>
+            <field name="type_tax_use">sale</field>
+            <field name="invoice_label">Percepción IIBB</field>
+            <field name="is_perception">True</field>
+            <field name="tax_group_id" ref="perc_iibb_caba"/>
+            <field name="amount_type">percent</field>
+            <field name="sequence">1</field>
+            <field name="country_id" ref="base.ar"/>
+        </record>
+        <record id="tax_percepcion_iibb_caba_realizada_0_75" model="account.tax">
+            <field name="name">Percepción IIBB CABA Realizada (0,75%)</field>
+            <field name="amount">0.75</field>
+            <field name="type_tax_use">sale</field>
+            <field name="invoice_label">Percepción IIBB</field>
+            <field name="is_perception">True</field>
+            <field name="tax_group_id" ref="perc_iibb_caba"/>
+            <field name="amount_type">percent</field>
+            <field name="sequence">1</field>
+            <field name="country_id" ref="base.ar"/>
+        </record>
+        <record id="tax_percepcion_iibb_caba_realizada_1" model="account.tax">
+            <field name="name">Percepción IIBB CABA Realizada (1%)</field>
+            <field name="amount">1.0</field>
+            <field name="type_tax_use">sale</field>
+            <field name="invoice_label">Percepción IIBB</field>
+            <field name="is_perception">True</field>
+            <field name="tax_group_id" ref="perc_iibb_caba"/>
+            <field name="amount_type">percent</field>
+            <field name="sequence">1</field>
+            <field name="country_id" ref="base.ar"/>
+        </record>
+        <record id="tax_percepcion_iibb_caba_realizada_1_5" model="account.tax">
+            <field name="name">Percepción IIBB CABA Realizada (1,5%)</field>
+            <field name="amount">1.5</field>
+            <field name="type_tax_use">sale</field>
+            <field name="invoice_label">Percepción IIBB</field>
+            <field name="is_perception">True</field>
+            <field name="tax_group_id" ref="perc_iibb_caba"/>
+            <field name="amount_type">percent</field>
+            <field name="sequence">1</field>
+            <field name="country_id" ref="base.ar"/>
+        </record>
+        <record id="tax_percepcion_iibb_caba_realizada_2" model="account.tax">
+            <field name="name">Percepción IIBB CABA Realizada (2,0%)</field>
+            <field name="amount">2.0</field>
+            <field name="type_tax_use">sale</field>
+            <field name="invoice_label">Percepción IIBB</field>
+            <field name="is_perception">True</field>
+            <field name="tax_group_id" ref="perc_iibb_caba"/>
+            <field name="amount_type">percent</field>
+            <field name="sequence">1</field>
+            <field name="country_id" ref="base.ar"/>
+        </record>
+        <record id="tax_percepcion_iibb_caba_realizada_2_5" model="account.tax">
+            <field name="name">Percepción IIBB CABA Realizada (2.5%)</field>
+            <field name="amount">2.5</field>
+            <field name="invoice_label">Percepción IIBB</field>
+             <field name="is_perception">True</field>
+            <field name="type_tax_use">sale</field>
+            <field name="tax_group_id" ref="perc_iibb_caba"/>
+            <field name="amount_type">percent</field>
+            <field name="sequence">1</field>
+            <field name="country_id" ref="base.ar"/>
+        </record>
+        <record id="tax_percepcion_iibb_caba_realizada_3_0" model="account.tax">
+            <field name="name">Percepción IIBB CABA Realizada (3,0%)</field>
+            <field name="amount">3.0</field>
+            <field name="type_tax_use">sale</field>
+            <field name="invoice_label">Percepción IIBB</field>
+            <field name="is_perception">True</field>
+            <field name="tax_group_id" ref="perc_iibb_caba"/>
+            <field name="amount_type">percent</field>
+            <field name="sequence">1</field>
+            <field name="country_id" ref="base.ar"/>
+        </record>
+        <record id="tax_percepcion_iibb_caba_realizada_3_5" model="account.tax">
+            <field name="name">Percepción IIBB CABA Realizada (3,5%)</field>
+            <field name="amount">3.5</field>
+            <field name="type_tax_use">sale</field>
+            <field name="invoice_label">Percepción IIBB</field>
+            <field name="is_perception">True</field>
+            <field name="tax_group_id" ref="perc_iibb_caba"/>
+            <field name="amount_type">percent</field>
+            <field name="sequence">1</field>
+            <field name="country_id" ref="base.ar"/>
+        </record>
+        <record id="tax_percepcion_iibb_caba_realizada_4" model="account.tax">
+            <field name="name">Percepción IIBB CABA Realizada (4%)</field>
+            <field name="amount">4.0</field>
+            <field name="type_tax_use">sale</field>
+            <field name="invoice_label">Percepción IIBB</field>
+            <field name="is_perception">True</field>
+            <field name="tax_group_id" ref="perc_iibb_caba"/>
+            <field name="amount_type">percent</field>
+            <field name="sequence">1</field>
+            <field name="country_id" ref="base.ar"/>
+        </record>
+        <record id="tax_percepcion_iibb_caba_realizada_4_5" model="account.tax">
+            <field name="name">Percepción IIBB CABA Realizada (4,5%)</field>
+            <field name="amount">4.5</field>
+            <field name="type_tax_use">sale</field>
+            <field name="invoice_label">Percepción IIBB</field>
+            <field name="is_perception">True</field>
+            <field name="tax_group_id" ref="perc_iibb_caba"/>
+            <field name="amount_type">percent</field>
+            <field name="sequence">1</field>
+            <field name="country_id" ref="base.ar"/>
+        </record>
+        <record id="tax_percepcion_iibb_caba_realizada_5" model="account.tax">
+            <field name="name">Percepción IIBB CABA Realizada (5%)</field>
+            <field name="invoice_label">Percepción IIBB</field>
+            <field name="is_perception">True</field>
+            <field name="amount">5.0</field>
+            <field name="type_tax_use">sale</field>
+            <field name="tax_group_id" ref="perc_iibb_caba"/>
+            <field name="amount_type">percent</field>
+            <field name="sequence">1</field>
+            <field name="country_id" ref="base.ar"/>
+        </record>
+        <record id="tax_percepcion_iibb_caba_realizada_6" model="account.tax">
+            <field name="name">Percepción IIBB CABA Realizada (6%)</field>
+            <field name="amount">6</field>
+            <field name="type_tax_use">sale</field>
+            <field name="invoice_label">Percepción IIBB</field>
+            <field name="is_perception">True</field>
+            <field name="tax_group_id" ref="perc_iibb_caba"/>
+            <field name="amount_type">percent</field>
+            <field name="sequence">1</field>
+            <field name="country_id" ref="base.ar"/>
+        </record>
+        <!-- Retención IIBB -->
+        <record id="tax_retencion_iibb_caba_realizada_0_01" model="account.tax">
+            <field name="name">Retención IIBB CABA Realizada (0,01%)</field>
+            <field name="amount">0.01</field>
+            <field name="type_tax_use">purchase</field>
+            <field name="invoice_label">Retención IIBB</field>
+            <field name="is_perception">True</field>
+            <field name="tax_group_id" ref="retencion_iibb"/>
+            <field name="amount_type">percent</field>
+            <field name="sequence">1</field>
+            <field name="country_id" ref="base.ar"/>
+        </record>
+        <record id="tax_retencion_iibb_caba_realizada_0_1" model="account.tax">
+            <field name="name">Retención IIBB CABA Realizada (0,1%)</field>
+            <field name="amount">0.1</field>
+            <field name="type_tax_use">purchase</field>
+            <field name="invoice_label">Retención IIBB</field>
+            <field name="is_perception">True</field>
+            <field name="tax_group_id" ref="retencion_iibb"/>
+            <field name="amount_type">percent</field>
+            <field name="sequence">1</field>
+            <field name="country_id" ref="base.ar"/>
+        </record>
+        <record id="tax_retencion_iibb_caba_realizada_0_2" model="account.tax">
+            <field name="name">Retención IIBB CABA Realizada (0,2%)</field>
+            <field name="amount">0.2</field>
+            <field name="type_tax_use">purchase</field>
+            <field name="invoice_label">Retención IIBB</field>
+            <field name="is_perception">True</field>
+            <field name="tax_group_id" ref="retencion_iibb"/>
+            <field name="amount_type">percent</field>
+            <field name="sequence">1</field>
+            <field name="country_id" ref="base.ar"/>
+        </record>
+        <record id="tax_retencion_iibb_caba_realizada_0_5" model="account.tax">
+            <field name="name">Retención IIBB CABA Realizada (0,5%)</field>
+            <field name="amount">0.5</field>
+            <field name="type_tax_use">purchase</field>
+            <field name="invoice_label">Retención IIBB</field>
+            <field name="is_perception">True</field>
+            <field name="tax_group_id" ref="retencion_iibb"/>
+            <field name="amount_type">percent</field>
+            <field name="sequence">1</field>
+            <field name="country_id" ref="base.ar"/>
+        </record>
+        <record id="tax_retencion_iibb_caba_realizada_0_75" model="account.tax">
+            <field name="name">Retención IIBB CABA Realizada (0,75%)</field>
+            <field name="amount">0.75</field>
+            <field name="type_tax_use">purchase</field>
+            <field name="invoice_label">Retención IIBB</field>
+            <field name="is_perception">True</field>
+            <field name="tax_group_id" ref="retencion_iibb"/>
+            <field name="amount_type">percent</field>
+            <field name="sequence">1</field>
+            <field name="country_id" ref="base.ar"/>
+        </record>
+        <record id="tax_retencion_iibb_caba_realizada_1" model="account.tax">
+            <field name="name">Retención IIBB CABA Realizada (1%)</field>
+            <field name="amount">1.0</field>
+            <field name="type_tax_use">purchase</field>
+            <field name="invoice_label">Retención IIBB</field>
+            <field name="is_perception">True</field>
+            <field name="tax_group_id" ref="retencion_iibb"/>
+            <field name="amount_type">percent</field>
+            <field name="sequence">1</field>
+            <field name="country_id" ref="base.ar"/>
+        </record>
+        <record id="tax_retencion_iibb_caba_realizada_1_5" model="account.tax">
+            <field name="name">Retención IIBB CABA Realizada (1,5%)</field>
+            <field name="amount">1.5</field>
+            <field name="type_tax_use">purchase</field>
+            <field name="invoice_label">Retención IIBB</field>
+            <field name="is_perception">True</field>
+            <field name="tax_group_id" ref="retencion_iibb"/>
+            <field name="amount_type">percent</field>
+            <field name="sequence">1</field>
+            <field name="country_id" ref="base.ar"/>
+        </record>
+        <record id="tax_retencion_iibb_caba_realizada_2" model="account.tax">
+            <field name="name">Retención IIBB CABA Realizada (2,0%)</field>
+            <field name="amount">2.0</field>
+            <field name="type_tax_use">purchase</field>
+            <field name="invoice_label">Retención IIBB</field>
+            <field name="is_perception">True</field>
+            <field name="tax_group_id" ref="retencion_iibb"/>
+            <field name="amount_type">percent</field>
+            <field name="sequence">1</field>
+            <field name="country_id" ref="base.ar"/>
+        </record>
+        <record id="tax_retencion_iibb_caba_realizada_2_5" model="account.tax">
+            <field name="name">Retención IIBB CABA Realizada (2.5%)</field>
+            <field name="amount">2.5</field>
+            <field name="invoice_label">Retención IIBB</field>
+             <field name="is_perception">True</field>
+            <field name="type_tax_use">purchase</field>
+            <field name="tax_group_id" ref="retencion_iibb"/>
+            <field name="amount_type">percent</field>
+            <field name="sequence">1</field>
+            <field name="country_id" ref="base.ar"/>
+        </record>
+        <record id="tax_retencion_iibb_caba_realizada_3_0" model="account.tax">
+            <field name="name">Retención IIBB CABA Realizada (3,0%)</field>
+            <field name="amount">3.0</field>
+            <field name="type_tax_use">purchase</field>
+            <field name="invoice_label">Retención IIBB</field>
+            <field name="is_perception">True</field>
+            <field name="tax_group_id" ref="retencion_iibb"/>
+            <field name="amount_type">percent</field>
+            <field name="sequence">1</field>
+            <field name="country_id" ref="base.ar"/>
+        </record>
+        <record id="tax_retencion_iibb_caba_realizada_3_5" model="account.tax">
+            <field name="name">Retención IIBB CABA Realizada (3,5%)</field>
+            <field name="amount">3.5</field>
+            <field name="type_tax_use">purchase</field>
+            <field name="invoice_label">Retención IIBB</field>
+            <field name="is_perception">True</field>
+            <field name="tax_group_id" ref="retencion_iibb"/>
+            <field name="amount_type">percent</field>
+            <field name="sequence">1</field>
+            <field name="country_id" ref="base.ar"/>
+        </record>
+        <record id="tax_retencion_iibb_caba_realizada_4" model="account.tax">
+            <field name="name">Retención IIBB CABA Realizada (4%)</field>
+            <field name="amount">4.0</field>
+            <field name="type_tax_use">purchase</field>
+            <field name="invoice_label">Retención IIBB</field>
+            <field name="is_perception">True</field>
+            <field name="tax_group_id" ref="retencion_iibb"/>
+            <field name="amount_type">percent</field>
+            <field name="sequence">1</field>
+            <field name="country_id" ref="base.ar"/>
+        </record>
+        <record id="tax_retencion_iibb_caba_realizada_4_5" model="account.tax">
+            <field name="name">Retención IIBB CABA Realizada (4,5%)</field>
+            <field name="amount">4.5</field>
+            <field name="type_tax_use">purchase</field>
+            <field name="invoice_label">Retención IIBB</field>
+            <field name="is_perception">True</field>
+            <field name="tax_group_id" ref="retencion_iibb"/>
+            <field name="amount_type">percent</field>
+            <field name="sequence">1</field>
+            <field name="country_id" ref="base.ar"/>
+        </record>
+        <record id="tax_retencion_iibb_caba_realizada_5" model="account.tax">
+            <field name="name">Retención IIBB CABA Realizada (5%)</field>
+            <field name="invoice_label">Retención IIBB</field>
+            <field name="is_perception">True</field>
+            <field name="amount">5.0</field>
+            <field name="type_tax_use">purchase</field>
+            <field name="tax_group_id" ref="retencion_iibb"/>
+            <field name="amount_type">percent</field>
+            <field name="sequence">1</field>
+            <field name="country_id" ref="base.ar"/>
+        </record>
+        <record id="tax_retencion_iibb_caba_realizada_6" model="account.tax">
+            <field name="name">Retención IIBB CABA Realizada (6%)</field>
+            <field name="amount">6</field>
+            <field name="type_tax_use">purchase</field>
+            <field name="invoice_label">Retención IIBB</field>
+            <field name="is_perception">True</field>
+            <field name="tax_group_id" ref="retencion_iibb"/>
+            <field name="amount_type">percent</field>
+            <field name="sequence">1</field>
+            <field name="country_id" ref="base.ar"/>
+        </record>
+
+        <!-- Retención ARBA 
+        <record id="tax_retencion_arba_sufrida" model="account.tax">
+            <field name="name">Retención ARBA Sufrida</field>
+            <field name="amount">0.0</field>
+            <field name="type_tax_use">purchase</field>
+            <field name="tax_group_id" ref="retencion_iibb"/>
+            <field name="amount_type">fixed</field>
+            <field name="sequence">1</field>
+            <field name="country_id" ref="base.ar"/>
+        </record>-->
+   </data>
+</odoo>

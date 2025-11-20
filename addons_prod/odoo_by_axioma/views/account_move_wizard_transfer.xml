@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_account_move_transfer_wizard" model="ir.ui.view">
+        <field name="name">account.move.transfer.wizard.form</field>
+        <field name="model">account.move.transfer.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Transferencia de dinero desde CUIT ADM">
+                <sheet>
+                    <group>
+                        <field name="line_ids">
+                            <tree editable="bottom">
+                                <field name="move_id"/>
+                                <field name="partner_id"/>
+                                <field name="ref_adm_id"/>
+                                <field name="amount_to_transfer"/>
+                            </tree>
+                        </field>
+                    </group>
+                    <footer>
+                        <button string="Transferir dinero" type="object" name="action_transfer_money" class="btn-primary"/>
+                        <button string="Cancelar" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Acción que llama al wizard -->
+    <record id="action_open_transfer_wizard" model="ir.actions.act_window">
+        <field name="name">Transferir dinero</field>
+        <field name="res_model">account.move.transfer.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="context">{'active_ids': active_ids}</field>
+    </record>
+
+    <!-- Botón en la vista lista -->
+    <record id="view_move_tree_inherit_transfer_button" model="ir.ui.view">
+        <field name="name">account.move.tree.transfer.button</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_out_invoice_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header/button[@name='action_register_payment']" position="after">
+                <button string="Aplicar crédito"
+                        name="action_open_transfer_wizard"
+                        type="object"
+                        class="btn-primary"/>
+            </xpath>
+        </field>
+    </record>
+
+<record id="view_move_tree_inherit_apply_credit" model="ir.ui.view">
+    <field name="name">account.move.tree.apply.credit</field>
+    <field name="model">account.move</field>
+    <field name="inherit_id" ref="account.view_out_invoice_tree"/>
+    <field name="arch" type="xml">
+        <xpath expr="//header/button[@name='action_register_payment']" position="after">
+            <button name="action_apply_outstanding_credits"
+                    string="Pagar factura"
+                    type="object"
+                    class="btn-primary"/>
+        </xpath>
+    </field>
+</record>
+
+
+</odoo>

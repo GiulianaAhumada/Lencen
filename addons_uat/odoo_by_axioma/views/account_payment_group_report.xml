@@ -1,0 +1,226 @@
+<odoo>
+    <template id="account_payment_group_report_template">
+ <t t-call="web.html_container">
+            <t t-call="web.external_layout">
+                <t t-foreach="docs" t-as="doc">
+                    <div class="page">
+                        <h2 style="font-weight: bold;">
+                            <t t-esc="doc.name"/>
+                        </h2>
+                        <!-- Datos generales -->
+                        <div class="row" style="margin-top: 30px;">
+                            <div class="col-12" style="border-top: 1px solid #ccc; border-bottom: 1px solid #ccc; padding: 10px 0;">
+                                <div class="row">
+                                    <div class="col-6">
+                                        <p style="margin: 0;">
+                                            <strong><t t-esc="doc.partner_id.name"/></strong><br/>
+                                            <t t-if="doc.partner_id.street"><t t-esc="doc.partner_id.street"/></t><br/>
+                                            <t t-if="doc.partner_id.city or doc.partner_id.state_id or doc.partner_id.zip">
+                                                <t t-esc="doc.partner_id.city or ''"/> 
+                                                <t t-if="doc.partner_id.state_id">(<t t-esc="doc.partner_id.state_id.code or doc.partner_id.state_id.name"/>)</t> 
+                                                <t t-esc="doc.partner_id.zip or ''"/>
+                                            </t><br/>
+                                            <t t-esc="doc.partner_id.country_id.name or ''"/><br/>
+                                            <t t-esc="doc.partner_id.email or ''"/>
+                                        </p>
+                                    </div>
+                                    <div class="col-6">
+                                        <p style="margin: 0;">
+                                            <strong>CUIT:</strong> <t t-esc="doc.partner_id.vat or ''"/><br/>
+                                            <strong>Condición IVA:</strong> <t t-esc="doc.company_id.l10n_ar_afip_responsibility_type_id.name or 'Responsable Inscripto'"/><br/>
+                                            <strong>Fecha de Ejecución:</strong> <t t-esc="doc.create_date.strftime('%d/%m/%Y')"/>
+                                           
+
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+    
+                        <!-- PAGOS Y RETENCIONES -->
+                        <t t-set="retenciones" t-value="doc.payment_ids.filtered(lambda p: p.journal_id.journal_retention_type in ['ret_iibb', 'ret_gan', 'ret_suss'])"/>
+                        <t t-set="pagos" t-value="doc.payment_ids.filtered(lambda p: p.journal_id.journal_retention_type not in ['ret_iibb', 'ret_gan', 'ret_suss'])"/>
+                        <t t-set="tiene_cheques" t-value="any(p.l10n_latam_new_check_ids for p in pagos)"/>
+                        <!-- PAGOS -->
+                        <t t-if="pagos">
+                            <div style="margin-top: 30px;">
+                                <div style="background-color: #D9D9D9; padding: 5px;"><strong>PAGOS</strong></div>
+                                <table style="width: 100%; border-collapse: collapse; margin-top: 5px;" class="table table-sm">
+                                    <thead style="background-color: #F5F5F5;">
+                                        <tr>
+                                            <th>Fecha</th>
+                                            <th>Método</th>
+                                            <th style="max-width: 200px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Detalle</th>
+                                            <th style="text-align: right;">Importe</th>
+                                            <th style="text-align: right;" t-if="tiene_cheques">Fecha de pago del Cheque</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                    <t t-set="total_pagos" t-value="0"/>
+                                      <t t-foreach="pagos" t-as="pago">
+                                        <t t-if="pago.l10n_latam_new_check_ids">
+                                            <!-- Caso: pago con cheques -->
+                                            <t t-foreach="pago.l10n_latam_new_check_ids" t-as="chk">
+                                                <tr>
+                                                    <td><t t-esc="pago.date.strftime('%d/%m/%Y') if pago.date else ''"/></td>
+                                                    <td><t t-esc="pago.payment_method_line_id.name or ''"/></td>
+                                                    <td><t t-esc="chk.name or ''"/></td>
+                                                    <td style="text-align: right;">
+                                                        $ <t t-esc="('{:,.2f}'.format(chk.amount).replace(',', 'X').replace('.', ',').replace('X', '.') if chk.amount else '')"/>
+                                                    </td>
+                                                    <td style="text-align: right;">
+                                                        <t t-esc="chk.payment_date.strftime('%d/%m/%Y') if chk.payment_date else ''"/>
+                                                    </td>
+                                                </tr>
+                                                <t t-set="total_pagos" t-value="total_pagos + chk.amount"/>
+                                            </t>
+                                        </t>
+                                        <t t-else="">
+                                            <!-- Caso: pago sin cheques -->
+                                            <tr>
+                                                <td><t t-esc="pago.date.strftime('%d/%m/%Y') if pago.date else ''"/></td>
+                                                <td><t t-esc="pago.payment_method_line_id.name or ''"/></td>
+                                                <td><t t-esc="pago.memo or ''"/></td>
+                                                <td style="text-align: right;">
+                                                    $ <t t-esc="('{:,.2f}'.format(pago.amount).replace(',', 'X').replace('.', ',').replace('X', '.') if pago.amount else '')"/>
+                                                </td>
+                                                <t t-if="tiene_cheques">
+                                                    <td style="text-align: right;"></td>
+                                                </t>
+                                            </tr>
+                                            <t t-set="total_pagos" t-value="total_pagos + pago.amount"/>
+                                        </t>
+                                    </t>
+                                </tbody>
+
+                                    <tfoot>
+                                        <tr>
+                                            <td colspan="3" style="text-align: right; font-weight: bold;">TOTAL PAGOS:</td>
+                                            <td style="text-align: right; font-weight: bold;">$ 
+                                                <t t-esc="('{:,.2f}'.format(total_pagos).replace(',', 'X').replace('.', ',').replace('X', '.') if total_pagos else '')"/>
+                                            </td>
+                                        </tr>
+                                    </tfoot>
+                                </table>
+                            </div>
+                        </t>
+    
+                        <!-- RETENCIONES -->
+                        <t t-if="retenciones">
+                            <div style="margin-top: 30px;">
+                                <div style="background-color: #D9D9D9; padding: 5px;"><strong>RETENCIONES</strong></div>
+                                <table style="width: 100%; border-collapse: collapse; margin-top: 5px;" class="table table-sm">
+                                    <thead style="background-color: #F5F5F5;">
+                                        <tr>
+                                            <th>Fecha</th>
+                                            <th>Retención</th>
+                                            <th>Número</th>
+                                            <th style="text-align: right;">Importe</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <t t-set="total_ret" t-value="0"/>
+                                        <t t-foreach="retenciones" t-as="ret">
+                                            <tr>
+                                                <td><t t-esc="ret.date"/></td>
+                                                <td>
+                                                    <t t-if="ret.journal_id.journal_retention_type == 'ret_iibb'">
+                                                        <t t-if="ret.journal_id.journal_retention_application_type == 'aplicada'">Retenciones de Ingresos Brutos realizadas</t>
+                                                        <t t-if="ret.journal_id.journal_retention_application_type == 'sufrida'">Retenciones de Ingresos Brutos sufridas</t>
+                                                    </t>
+                                                    <t t-if="ret.journal_id.journal_retention_type == 'ret_gan'">
+                                                        <t t-if="ret.journal_id.journal_retention_application_type == 'aplicada'">Retenciones de Ganancias realizadas</t>
+                                                        <t t-if="ret.journal_id.journal_retention_application_type == 'sufrida'">Retenciones de Ganancias sufridas</t>
+                                                    </t>
+                                                    <t t-if="ret.journal_id.journal_retention_type == 'ret_suss'">
+                                                        <t t-if="ret.journal_id.journal_retention_application_type == 'aplicada'">
+                                                            Retenciones SUSS realizadas
+                                                        </t>
+                                                        <t t-if="ret.journal_id.journal_retention_application_type == 'sufrida'">
+                                                            Retenciones SUSS sufridas
+                                                        </t>
+                                                    </t>
+
+                                                </td>
+                                                <td><t t-esc="ret.ret_number or ''"/></td>
+                                                <td style="text-align: right;">$ 
+                                                    <t t-esc="('{:,.2f}'.format(ret.amount).replace(',', 'X').replace('.', ',').replace('X', '.') if ret.amount else '')"/>
+                                                </td>
+                                            </tr>
+                                            <t t-set="total_ret" t-value="total_ret + ret.amount"/>
+                                        </t>
+                                    </tbody>
+                                    <tfoot>
+                                        <tr>
+                                            <td colspan="3" style="text-align: right; font-weight: bold;">TOTAL RETENCIONES:</td>
+                                            <td style="text-align: right; font-weight: bold;">$ 
+                                                <t t-esc="('{:,.2f}'.format(total_ret).replace(',', 'X').replace('.', ',').replace('X', '.') if total_ret else '')"/>
+                                            </td>
+                                        </tr>
+                                    </tfoot>
+                                </table>
+                            </div>
+                        </t>
+    
+                        <!-- FACTURAS RELACIONADAS -->
+                        <t t-if="doc.matched_move_line_ids">
+                            <t t-set="facturas" t-value="list(set([line.move_id for line in doc.matched_move_line_ids if line.move_id.move_type in ['out_invoice', 'in_invoice']]))"/>
+                            <div style="margin-top: 20px;">
+                                <div style="background-color: #D9D9D9; padding: 5px;"><strong>DOCUMENTOS</strong></div>
+                                <table style="width: 100%; border-collapse: collapse; margin-top: 5px;" class="table table-sm">
+                                    <thead style="background-color: #F5F5F5;">
+                                        <tr>
+                                            <th>Fecha</th>
+                                            <th>Número</th>
+                                            <th style="text-align: right;">Importe Pagado</th>
+                                            <th style="text-align: right;">Importe Comprobante</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <t t-foreach="facturas" t-as="factura">
+                                            <tr>
+                                                <td><t t-esc="factura.invoice_date"/></td>
+                                                <td><t t-esc="factura.name"/></td>
+                                                <td style="text-align: right;">$ 
+                                                    <t t-esc="('{:,.2f}'.format(factura.amount_total).replace(',', 'X').replace('.', ',').replace('X', '.') if factura.amount_total else '')"/>
+                                                </td>
+                                                <td style="text-align: right;">$ 
+                                                    <t t-esc="('{:,.2f}'.format(factura.amount_total).replace(',', 'X').replace('.', ',').replace('X', '.') if factura.amount_total else '')"/>
+                                                </td>
+                                            </tr>
+                                        </t>
+                                    </tbody>
+                                    <tfoot>
+                                        <tr>
+                                            <td colspan="3" style="text-align: right; font-weight: bold;">TOTAL DOCUMENTOS:</td>
+                                            <td style="text-align: right; font-weight: bold;">$ 
+                                                <t t-esc="('{:,.2f}'.format(sum(factura.amount_total for factura in facturas)).replace(',', 'X').replace('.', ',').replace('X', '.') if facturas else '')"/>
+                                            </td>
+                                        </tr>
+                                    </tfoot>
+                                </table>
+                            </div>
+                        </t>
+    
+                        <p><strong>Observaciones:</strong></p>
+                        <br/><br/><br/>
+                        <div class="row" style="margin-top: 80px;">
+                            <div class="col-4 text-center">
+                                <hr style="width: 80%; margin: 0 auto 5px auto;"/>
+                                <p style="margin: 0;">Firma</p>
+                            </div>
+                            <div class="col-4 text-center">
+                                <hr style="width: 80%; margin: 0 auto 5px auto;"/>
+                                <p style="margin: 0;">Aclaración</p>
+                            </div>
+                            <div class="col-4 text-center">
+                                <hr style="width: 80%; margin: 0 auto 5px auto;"/>
+                                <p style="margin: 0;">Fecha</p>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>
